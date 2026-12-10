@@ -1,0 +1,29 @@
+# PLUGIN MATCH v1.6.0 — Cloud Studio / Live Publishing
+
+Stable baseline: v1.5.4.3 plus the v1.6 Cloud Studio architecture.
+
+## What changed
+
+PLUGIN MATCH now separates **application deployment** from **content publishing**:
+
+- **GitHub Pages** hosts HTML, CSS, JavaScript and the static fallback catalogue.
+- **Supabase** stores private Studio drafts, live published module JSON, immutable version history and new plugin media.
+- **Studio admins** can save drafts, publish, unpublish and restore versions from the browser.
+- Normal visitors and ordinary accounts cannot mutate Studio content.
+
+After v1.6.0 itself is deployed once, normal plugin edits no longer require GitHub.
+
+## Required setup
+
+1. Run `supabase-schema-v1.6.0.sql` once.
+2. Promote your existing account into `studio_admins` using the query in `SUPABASE-SETUP-v1.6.0.md`.
+3. Deploy this v1.6.0 release to GitHub Pages once.
+4. Sign in as the Studio admin and test draft → publish → history → unpublish.
+
+## Fallback behavior
+
+The current static GitHub catalogue remains active for modules that Cloud Studio has never published. A cloud publication overrides its static counterpart. An explicit cloud unpublish hides the module even if GitHub still contains an old JSON copy. The browser caches the last successful cloud catalogue snapshot. During a temporary Supabase outage, known cloud publications/unpublishes can still be honored on returning browsers, while the static catalogue remains the final fallback for content that has never been cloud-managed.
+
+## Existing systems retained
+
+Accounts, branded Auth email flow, Cloud Personal Library, comments, threaded replies, reactions, reporting, Top-3 monthly voting, Community Ratings, comparison, Quick Preview, Smart Search and the v1.5.4.3 family-thumbnail crop fixes remain included.

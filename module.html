@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <script src="preview-stability.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Módulo interactivo de PLUGIN MATCH." />
+  <title>Módulo · PLUGIN MATCH</title>
+  <link rel="icon" href="assets/brand/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/brand/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/brand/favicon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,600;1,700&family=Roboto+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=1.6.0" />
+  <link rel="stylesheet" href="module.css" />
+  <link rel="stylesheet" href="account.css" />
+  <link rel="stylesheet" href="community.css" />
+  <link rel="stylesheet" href="monthly-voting.css" />
+  <link rel="stylesheet" href="community-ratings.css" />
+</head>
+<body data-page="module">
+  <header class="site-header compact-header">
+    <a class="site-brand" href="index.html"><span>PLUGIN MATCH</span><small>Audio learning platform</small></a>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a href="plugins.html">CATÁLOGO</a>
+      <a href="index.html#monthly">DESTACADOS</a>
+      <a href="index.html#categories">FAMILIAS</a>
+    </nav>
+    <label class="search-shell header-search" aria-label="Búsqueda personalizada">
+      <span class="search-icon" aria-hidden="true"></span>
+      <input data-catalog-search type="search" placeholder="BUSCAR PLUGINS" autocomplete="off" />
+    </label>
+    <button class="avatar-button" type="button" aria-label="Cuenta" data-account-placeholder><span class="avatar-head"></span><span class="avatar-body"></span></button>
+    <button class="mobile-menu-button" id="mobileMenuButton" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileNavPanel"><span></span><span></span></button>
+  </header>
+
+  <div class="mobile-nav-panel" id="mobileNavPanel" hidden>
+    <button class="mobile-nav-backdrop" type="button" data-mobile-nav-dismiss aria-label="Cerrar menú"></button>
+    <div class="mobile-nav-sheet">
+      <div class="mobile-nav-top">
+        <strong>PLUGIN MATCH</strong>
+        <button id="mobileNavClose" class="mobile-nav-close" type="button" aria-label="Cerrar menú">×</button>
+      </div>
+      <nav aria-label="Navegación móvil">
+        <a href="plugins.html">CATÁLOGO <span>→</span></a>
+        <a href="index.html#monthly">DESTACADOS <span>→</span></a>
+        <a href="index.html#categories">FAMILIAS <span>→</span></a>
+      </nav>
+      <a class="mobile-studio-link" href="studio.html">DEV STUDIO</a>
+    </div>
+  </div>
+
+  <main id="moduleRoot" class="generated-module" hidden>
+    <section class="generated-hero">
+      <div class="module-breadcrumb"><a href="plugins.html">← VOLVER AL CATÁLOGO</a></div>
+
+      <nav class="module-sequence-nav" id="moduleSequenceNav" aria-label="Navegación entre módulos" hidden>
+        <a class="module-sequence-link is-previous" id="modulePrev" href="#" hidden>
+          <span>← ANTERIOR</span>
+          <strong id="modulePrevName"></strong>
+          <small id="modulePrevDeveloper"></small>
+        </a>
+        <div class="module-sequence-position" id="moduleSequencePosition" aria-live="polite"></div>
+        <a class="module-sequence-link is-next" id="moduleNext" href="#" hidden>
+          <span>SIGUIENTE →</span>
+          <strong id="moduleNextName"></strong>
+          <small id="moduleNextDeveloper"></small>
+        </a>
+      </nav>
+
+      <div class="plugin-detail-heading generated-heading">
+        <h1 id="moduleTitle"></h1>
+        <div class="module-heading-actions">
+          <a class="download-button" id="moduleDownload" href="#" target="_blank" rel="noopener">DESCARGAR</a>
+          <button class="module-save-button" id="moduleSaveButton" type="button" aria-pressed="false">
+            <span class="module-save-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.75 4.75A1.75 1.75 0 0 1 8.5 3h7A1.75 1.75 0 0 1 17.25 4.75V21L12 17.7 6.75 21V4.75Z"/></svg></span>
+            <span id="moduleSaveLabel">GUARDAR</span>
+          </button>
+          <button class="module-share-button" id="moduleShareButton" type="button" aria-haspopup="dialog" aria-controls="moduleShareModal">
+            <span class="module-share-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.8 7.4-4.4M8.3 13.2l7.4 4.4"/></svg>
+            </span>
+            <span>COMPARTIR</span>
+          </button>
+          <button class="module-compare-button" id="moduleCompareButton" type="button" aria-pressed="false">
+            <span class="module-compare-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 5v14M17 5v14M4 8h6M14 16h6M4 16h6M14 8h6"/></svg></span>
+            <span id="moduleCompareLabel">COMPARAR</span>
+          </button>
+        </div>
+        <p id="moduleMeta"></p>
+      </div>
+
+      <div class="generated-stage" id="generatedStage">
+        <img id="generatedImage" class="generated-image" alt="Interfaz del plugin" />
+        <span class="module-image-pending" id="moduleImagePending" hidden>IMAGEN PENDIENTE · COMPLETAR EN STUDIO</span>
+        <svg id="generatedLines" class="generated-lines" aria-hidden="true"></svg>
+        <div id="generatedControls" class="generated-controls"></div>
+      </div>
+      <p class="diagram-hint">Haz clic en un punto o etiqueta para ver su explicación.</p>
+      <div class="mobile-control-strip" id="mobileControlStrip" aria-label="Controles del plugin"></div>
+
+      <div class="generated-control-reader" id="controlReader">
+        <span>CONTROL</span>
+        <h2 id="controlReaderTitle">Selecciona un control</h2>
+        <p id="controlReaderBody">Las explicaciones creadas en Studio aparecerán aquí.</p>
+      </div>
+    </section>
+
+    <section class="detail-grid section-shell generated-detail-grid">
+      <div class="description-column">
+        <h2>DESCRIPCIÓN</h2>
+        <div class="info-card description-card" id="moduleDescription"></div>
+      </div>
+      <div class="use-column">
+        <h2>PLUGIN IDEAL PARA:</h2>
+        <div class="stacked-cards" id="idealForCards"></div>
+      </div>
+      <div class="quality-column">
+        <h2>CUALIDADES</h2>
+        <div class="stacked-cards" id="qualityCards"></div>
+      </div>
+    </section>
+
+    <section class="section-shell module-ratings-section" aria-labelledby="moduleRatingsTitle">
+      <div class="content-section-heading module-ratings-heading">
+        <div>
+          <span class="section-kicker">DOS PERSPECTIVAS</span>
+          <h2 id="moduleRatingsTitle">VALORACIONES</h2>
+        </div>
+        <p>La puntuación editorial de PLUGIN MATCH y la opinión de la comunidad se mantienen independientes.</p>
+      </div>
+      <div class="rating-comparison">
+        <article class="rating-source-card rating-source-editorial">
+          <span class="rating-source-kicker">PLUGIN MATCH · EDITORIAL</span>
+          <div class="rating-badge" id="moduleRating"></div>
+          <p class="rating-source-caption">Puntuación curada por el equipo de PLUGIN MATCH desde Studio.</p>
+        </article>
+        <div data-community-rating></div>
+      </div>
+    </section>
+
+    <section class="section-shell related-plugins-section" id="relatedPluginsSection" hidden aria-labelledby="relatedPluginsTitle">
+      <div class="content-section-heading related-plugins-heading">
+        <div>
+          <span class="section-kicker">DESCUBRIMIENTO</span>
+          <h2 id="relatedPluginsTitle">PLUGINS RELACIONADOS</h2>
+        </div>
+        <p>Continúa explorando herramientas cercanas por subgrupo, tipo, familia o desarrollador.</p>
+      </div>
+      <div class="related-plugins-grid" id="relatedPluginsGrid"></div>
+    </section>
+
+    <section class="section-shell module-video-section" id="moduleVideoSection" hidden aria-labelledby="moduleVideoTitle">
+      <div class="content-section-heading">
+        <div>
+          <span class="section-kicker">CONTENIDO COMPLEMENTARIO</span>
+          <h2 id="moduleVideoTitle">VIDEOS RELACIONADOS</h2>
+        </div>
+        <p>Material audiovisual asociado a este plugin, seleccionado desde Studio.</p>
+      </div>
+      <div class="video-grid module-video-grid" id="moduleVideoGrid"></div>
+    </section>
+
+    <section class="section-shell module-monthly-section" id="moduleMonthlyVote" data-monthly-module aria-label="Top 3 Plugins del Mes"></section>
+
+    <section class="section-shell community-section" id="moduleCommunity" aria-label="Comunidad del plugin"></section>
+
+  </main>
+
+  <section class="module-error" id="moduleError" hidden>
+    <h1>Módulo no encontrado</h1>
+    <p>Abre Studio, guarda el módulo y vuelve a previsualizarlo.</p>
+    <a href="studio.html">ABRIR STUDIO</a>
+  </section>
+
+  <div class="module-share-modal" id="moduleShareModal" hidden aria-hidden="true">
+    <button class="module-share-backdrop" type="button" data-share-close aria-label="Cerrar opciones de compartir"></button>
+    <section class="module-share-sheet" role="dialog" aria-modal="true" aria-labelledby="moduleShareDialogTitle">
+      <header class="module-share-header">
+        <div>
+          <span class="section-kicker">COMPARTIR MÓDULO</span>
+          <h2 id="moduleShareDialogTitle">COMPARTE ESTE PLUGIN</h2>
+        </div>
+        <button class="module-share-close" type="button" data-share-close aria-label="Cerrar">×</button>
+      </header>
+
+      <div class="module-share-preview">
+        <span id="moduleShareDeveloper">PLUGIN MATCH</span>
+        <strong id="moduleShareTitle">Plugin</strong>
+        <p id="moduleShareMeta"></p>
+      </div>
+
+      <button class="module-share-native" id="moduleNativeShare" type="button" hidden>
+        <span aria-hidden="true">↗</span>
+        <span><strong>COMPARTIR CON…</strong><small>Usa las opciones de tu dispositivo</small></span>
+      </button>
+
+      <div class="module-share-options" aria-label="Opciones de compartir">
+        <button class="module-share-option" id="moduleCopyLink" type="button">
+          <span class="share-option-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9.5 14.5 14.5 9.5M8.2 16.8l-1 1a4 4 0 0 1-5.7-5.6l3.2-3.3a4 4 0 0 1 5.7 0M15.8 7.2l1-1a4 4 0 1 1 5.7 5.6l-3.2 3.3a4 4 0 0 1-5.7 0"/></svg></span>
+          <strong>COPIAR LINK</strong>
+          <small id="moduleCopyLinkStatus">Enlace directo al módulo</small>
+        </button>
+        <button class="module-share-option" id="moduleShareWhatsapp" type="button">
+          <span class="share-option-monogram" aria-hidden="true">WA</span>
+          <strong>WHATSAPP</strong>
+          <small>Enviar por mensaje</small>
+        </button>
+        <button class="module-share-option" id="moduleShareX" type="button">
+          <span class="share-option-monogram" aria-hidden="true">X</span>
+          <strong>X</strong>
+          <small>Publicar enlace</small>
+        </button>
+        <button class="module-share-option" id="moduleShareFacebook" type="button">
+          <span class="share-option-monogram" aria-hidden="true">f</span>
+          <strong>FACEBOOK</strong>
+          <small>Compartir módulo</small>
+        </button>
+      </div>
+
+      <div class="module-share-link-row">
+        <input id="moduleShareUrl" type="text" readonly aria-label="Enlace del módulo" />
+      </div>
+
+      <div class="module-share-qr">
+        <div class="module-share-qr-frame">
+          <img id="moduleShareQrImage" alt="Código QR del módulo" loading="lazy" />
+          <span id="moduleShareQrFallback" hidden>QR NO DISPONIBLE</span>
+        </div>
+        <div>
+          <span class="section-kicker">CÓDIGO QR</span>
+          <strong>ÁBRELO DESDE OTRO DISPOSITIVO</strong>
+          <p>El QR apunta al mismo enlace directo del módulo.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="compare-tray" id="compareTray" hidden aria-live="polite">
+    <div class="compare-tray-inner">
+      <div class="compare-tray-heading"><span>COMPARACIÓN</span><strong id="compareTrayCount">0 / 3</strong></div>
+      <div class="compare-tray-items" id="compareTrayItems"></div>
+      <div class="compare-tray-actions">
+        <button id="clearCompareTray" type="button">LIMPIAR</button>
+        <a id="openComparison" href="compare.html" aria-disabled="true">SELECCIONA 2 PLUGINS</a>
+      </div>
+    </div>
+  </div>
+
+  <a class="dev-studio-launch" href="studio.html" hidden>DEV STUDIO</a>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="module-defaults.js"></script>
+  <script src="catalogo-inicial.js"></script>
+  <script src="excel-importer.js"></script>
+  <script src="studio-storage.js"></script>
+  <script src="local-activity.js"></script>
+  <script src="public-catalog.js?v=1.6.0"></script>
+  <script src="compare-state.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="auth-config.js"></script>
+  <script src="auth.js"></script>
+  <script src="studio-admin-link.js?v=1.6.0"></script>
+  <script src="cloud-library.js"></script>
+  <script src="smart-search.js"></script>
+  <script src="ui.js"></script>
+  <script src="pm-icons.js"></script>
+  <script src="module-renderer.js"></script>
+  <script src="monthly-voting.js"></script>
+  <script src="community-ratings.js"></script>
+  <script src="community.js"></script>
+</body>
+</html>

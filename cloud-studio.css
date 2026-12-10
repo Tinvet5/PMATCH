@@ -1,0 +1,115 @@
+/* PLUGIN MATCH v1.6.0 — Cloud Studio */
+.studio-cloudbar {
+  position: sticky;
+  top: 64px;
+  z-index: 24;
+  min-height: 58px;
+  padding: 10px 18px;
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(180px, auto) auto;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  background: rgba(8,10,14,.96);
+  backdrop-filter: blur(18px);
+}
+.studio-cloud-summary { display:flex; align-items:center; gap:10px; min-width:0; }
+.studio-cloud-summary > div { min-width:0; display:flex; flex-direction:column; gap:2px; }
+.studio-cloud-summary strong { font-size:12px; letter-spacing:.12em; }
+.studio-cloud-summary span:not(.studio-cloud-dot) { color:#8f97a7; font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.studio-cloud-dot { width:9px; height:9px; border-radius:50%; background:#5d6574; box-shadow:0 0 0 4px rgba(255,255,255,.03); flex:0 0 auto; }
+.studio-cloudbar.is-ready .studio-cloud-dot { background:#39d98a; box-shadow:0 0 0 4px rgba(57,217,138,.10), 0 0 18px rgba(57,217,138,.25); }
+.studio-cloudbar.is-error .studio-cloud-dot { background:#ff6b6b; box-shadow:0 0 0 4px rgba(255,107,107,.10); }
+.studio-cloudbar.is-draft .studio-cloud-dot { background:#f8c15a; box-shadow:0 0 0 4px rgba(248,193,90,.10); }
+.studio-cloud-meta { color:#7c8492; font-size:11px; text-align:right; white-space:nowrap; }
+.studio-cloud-actions { display:flex; align-items:center; justify-content:flex-end; gap:8px; flex-wrap:wrap; }
+.studio-button.cloud-publish { background:#f5f7fb; color:#080a0e; border-color:#f5f7fb; font-weight:800; }
+.studio-button.cloud-publish:hover { background:#fff; }
+.studio-button.danger-soft { color:#e58a8a; border-color:rgba(229,138,138,.25); }
+.studio-button.danger-soft:hover { color:#ffb1b1; border-color:rgba(255,177,177,.45); }
+.studio-account-button { width:38px; height:38px; flex:0 0 38px; }
+
+.studio-cloud-gate {
+  position:fixed;
+  inset:0;
+  z-index:1200;
+  display:grid;
+  place-items:center;
+  padding:24px;
+  background:rgba(4,5,8,.88);
+  backdrop-filter:blur(18px);
+}
+.studio-cloud-gate[hidden] { display:none; }
+.studio-cloud-gate-card {
+  width:min(520px, 100%);
+  padding:34px;
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:18px;
+  background:linear-gradient(180deg, rgba(20,23,29,.98), rgba(10,12,16,.98));
+  box-shadow:0 32px 90px rgba(0,0,0,.55);
+  text-align:center;
+}
+.studio-cloud-gate-card img { width:min(230px, 72%); height:auto; margin:0 auto 26px; display:block; }
+.studio-cloud-gate-card h1 { margin:8px 0 10px; font-size:30px; line-height:1; text-transform:uppercase; }
+.studio-cloud-gate-card p { margin:0 auto 22px; max-width:420px; color:#9ca3b3; line-height:1.6; }
+.studio-cloud-gate-card .studio-button { min-width:190px; }
+
+.cloud-history-modal { position:fixed; inset:0; z-index:1300; }
+.cloud-history-modal[hidden] { display:none; }
+.cloud-history-backdrop { position:absolute; inset:0; width:100%; height:100%; border:0; background:rgba(3,4,7,.76); backdrop-filter:blur(10px); }
+.cloud-history-dialog {
+  position:absolute;
+  top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  width:min(760px, calc(100vw - 32px));
+  max-height:min(760px, calc(100vh - 48px));
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:16px;
+  background:#0d1016;
+  box-shadow:0 28px 80px rgba(0,0,0,.58);
+}
+.cloud-history-dialog > header { padding:22px 24px; border-bottom:1px solid rgba(255,255,255,.08); display:flex; justify-content:space-between; gap:20px; }
+.cloud-history-dialog h2 { margin:5px 0 4px; text-transform:uppercase; }
+.cloud-history-dialog p { margin:0; color:#838b9a; font-size:13px; }
+.cloud-history-close { width:38px; height:38px; border-radius:10px; border:1px solid rgba(255,255,255,.10); background:#121721; color:#fff; font-size:22px; cursor:pointer; }
+.cloud-history-list { padding:16px; overflow:auto; display:grid; gap:10px; }
+.cloud-history-empty { padding:36px 18px; text-align:center; color:#8c94a3; border:1px dashed rgba(255,255,255,.10); border-radius:12px; }
+.cloud-version-card { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:16px; align-items:center; padding:16px; border:1px solid rgba(255,255,255,.08); border-radius:12px; background:#11151d; }
+.cloud-version-copy { min-width:0; }
+.cloud-version-copy strong { display:block; margin-bottom:5px; font-size:14px; }
+.cloud-version-copy span { display:block; color:#7f8797; font-size:12px; }
+.cloud-version-actions { display:flex; gap:8px; }
+.cloud-version-actions button { white-space:nowrap; }
+
+.cloud-module-pill { display:inline-flex; align-items:center; gap:6px; margin-left:6px; padding:2px 6px; border:1px solid rgba(255,255,255,.08); border-radius:999px; color:#8f97a7; font-size:9px; font-style:normal; font-weight:700; letter-spacing:.08em; }
+.cloud-module-pill.published { color:#7ce6ad; border-color:rgba(124,230,173,.25); }
+.cloud-module-pill.unpublished { color:#e89191; border-color:rgba(232,145,145,.25); }
+.cloud-module-pill.draft { color:#e7c56a; border-color:rgba(231,197,106,.25); }
+
+@media (max-width: 1180px) {
+  .studio-cloudbar { grid-template-columns:1fr auto; top:0; }
+  .studio-cloud-meta { display:none; }
+  .studio-cloud-actions { grid-column:1 / -1; justify-content:flex-start; }
+}
+@media (max-width: 720px) {
+  .studio-cloudbar { position:relative; top:auto; padding:10px 12px; }
+  .studio-cloud-actions { gap:6px; }
+  .studio-cloud-actions .studio-button { flex:1 1 calc(50% - 6px); }
+  .studio-account-button { flex:0 0 38px !important; }
+  .studio-cloud-gate-card { padding:26px 20px; }
+  .studio-cloud-gate-card h1 { font-size:24px; }
+  .cloud-version-card { grid-template-columns:1fr; }
+  .cloud-version-actions { justify-content:flex-start; }
+}
+
+/* Account for the second Cloud Studio toolbar in the fixed desktop workspace. */
+.studio-layout { height: calc(100vh - 122px); }
+@media (max-width: 1280px) and (min-width: 901px) {
+  .studio-layout { height: calc(100vh - 139px); }
+}
+@media (max-width: 900px) {
+  .studio-layout { height: auto; }
+}
