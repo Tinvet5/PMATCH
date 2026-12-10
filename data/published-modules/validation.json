@@ -1,0 +1,24 @@
+[
+  {
+    "id": "chorus-jun-6-arturia",
+    "name": "Chorus JUN-6",
+    "developer": "Arturia",
+    "controls": 8,
+    "idealFor": 3,
+    "qualities": 3,
+    "videos": 1,
+    "imageExists": true,
+    "imageBytes": 2077647
+  },
+  {
+    "id": "el-rey-2-acustica-audio",
+    "name": "El Rey 2",
+    "developer": "Acustica audio",
+    "controls": 11,
+    "idealFor": 3,
+    "qualities": 3,
+    "videos": 1,
+    "imageExists": true,
+    "imageBytes": 997512
+  }
+]

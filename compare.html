@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <script src="preview-stability.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Compara plugins del catálogo de PLUGIN MATCH." />
+  <title>Comparar plugins · PLUGIN MATCH</title>
+  <link rel="icon" href="assets/brand/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/brand/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/brand/favicon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="compare.css" />
+  <link rel="stylesheet" href="account.css" />
+  <link rel="stylesheet" href="community-ratings.css" />
+</head>
+<body data-page="compare">
+  <header class="site-header compact-header">
+    <a class="site-brand" href="index.html"><span>PLUGIN MATCH</span><small>Audio learning platform</small></a>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a href="plugins.html">CATÁLOGO</a>
+      <a class="is-current" href="compare.html">COMPARAR</a>
+      <a href="index.html#categories">FAMILIAS</a>
+    </nav>
+    <label class="search-shell header-search" aria-label="Buscar plugins">
+      <span class="search-icon" aria-hidden="true"></span>
+      <input data-catalog-search type="search" placeholder="BUSCAR PLUGIN" autocomplete="off" />
+    </label>
+    <button class="avatar-button" type="button" aria-label="Cuenta" data-account-placeholder><span class="avatar-head"></span><span class="avatar-body"></span></button>
+    <button class="mobile-menu-button" id="mobileMenuButton" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileNavPanel"><span></span><span></span></button>
+  </header>
+
+  <div class="mobile-nav-panel" id="mobileNavPanel" hidden>
+    <button class="mobile-nav-backdrop" type="button" data-mobile-nav-dismiss aria-label="Cerrar menú"></button>
+    <div class="mobile-nav-sheet">
+      <div class="mobile-nav-top"><strong>PLUGIN MATCH</strong><button id="mobileNavClose" class="mobile-nav-close" type="button" aria-label="Cerrar menú">×</button></div>
+      <nav aria-label="Navegación móvil">
+        <a href="plugins.html">CATÁLOGO <span>→</span></a>
+        <a href="compare.html">COMPARAR <span>→</span></a>
+        <a href="index.html#categories">FAMILIAS <span>→</span></a>
+      </nav>
+      <a class="mobile-studio-link" href="studio.html">DEV STUDIO</a>
+    </div>
+  </div>
+
+  <main class="compare-page">
+    <section class="compare-intro section-shell">
+      <p class="compare-kicker">PLUGIN MATCH · DECISIÓN LADO A LADO</p>
+      <div class="compare-title-row">
+        <div><h1>COMPARAR PLUGINS</h1></div>
+        <div class="compare-title-actions">
+          <a href="plugins.html">+ AGREGAR PLUGIN</a>
+          <button id="copyComparison" type="button">COPIAR COMPARACIÓN</button>
+          <button id="clearComparison" type="button">LIMPIAR</button>
+        </div>
+      </div>
+    </section>
+    <section class="section-shell">
+      <div class="compare-shell" id="compareShell"></div>
+    </section>
+  </main>
+
+  <a class="dev-studio-launch" href="studio.html">DEV STUDIO</a>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="module-defaults.js"></script>
+  <script src="catalogo-inicial.js"></script>
+  <script src="excel-importer.js"></script>
+  <script src="studio-storage.js"></script>
+  <script src="local-activity.js"></script>
+  <script src="public-catalog.js"></script>
+  <script src="compare-state.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="auth-config.js"></script>
+  <script src="auth.js"></script>
+  <script src="cloud-library.js"></script>
+  <script src="smart-search.js"></script>
+  <script src="ui.js"></script>
+  <script src="community-ratings.js"></script>
+  <script src="compare.js"></script>
+</body>
+</html>

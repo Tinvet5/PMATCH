@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <script src="preview-stability.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="PLUGIN MATCH — aprende a usar plugins VST, descubre herramientas, categorías y recomendaciones de uso." />
+  <title>PLUGIN MATCH</title>
+  <link rel="icon" href="assets/brand/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/brand/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/brand/favicon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500;1,600;1,700&family=Roboto+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=1.5.4.3" />
+  <link rel="stylesheet" href="account.css" />
+  <link rel="stylesheet" href="monthly-voting.css" />
+</head>
+<body data-page="home">
+  <header class="site-header">
+    <a class="site-brand" href="index.html" aria-current="page"><span>PLUGIN MATCH</span><small>Audio learning platform</small></a>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a href="plugins.html">CATÁLOGO</a>
+      <a href="#monthly">DESTACADOS</a>
+      <a href="#categories">FAMILIAS</a>
+    </nav>
+    <label class="search-shell header-search" aria-label="Búsqueda personalizada">
+      <span class="search-icon" aria-hidden="true"></span>
+      <input id="globalSearch" data-catalog-search type="search" placeholder="BUSCAR PLUGINS" autocomplete="off" />
+    </label>
+    <button class="avatar-button" type="button" aria-label="Cuenta" data-account-placeholder>
+      <span class="avatar-head"></span><span class="avatar-body"></span>
+    </button>
+    <button class="mobile-menu-button" id="mobileMenuButton" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileNavPanel">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <div class="mobile-nav-panel" id="mobileNavPanel" hidden>
+    <button class="mobile-nav-backdrop" type="button" data-mobile-nav-dismiss aria-label="Cerrar menú"></button>
+    <div class="mobile-nav-sheet">
+      <div class="mobile-nav-top">
+        <strong>PLUGIN MATCH</strong>
+        <button id="mobileNavClose" class="mobile-nav-close" type="button" aria-label="Cerrar menú">×</button>
+      </div>
+      <nav aria-label="Navegación móvil">
+        <a href="plugins.html">CATÁLOGO <span>→</span></a>
+        <a href="#monthly" data-mobile-nav-dismiss>DESTACADOS <span>→</span></a>
+        <a href="#categories" data-mobile-nav-dismiss>FAMILIAS <span>→</span></a>
+      </nav>
+      <a class="mobile-studio-link" href="studio.html">DEV STUDIO</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero hero-home" aria-labelledby="heroTitle">
+      <div class="section-shell hero-shell">
+        <div class="hero-copy-layout">
+          <div class="hero-copy-main">
+            <p class="hero-eyebrow">BASE DE DATOS EDUCATIVA DE PLUGINS</p>
+            <div class="hero-wordmark" id="heroTitle" aria-label="PLUGIN MATCH">
+              <div class="hero-line hero-line-top"><span>PLUGIN</span></div>
+              <span class="heart-cutout" aria-hidden="true">♥</span>
+                            <div class="hero-line hero-line-bottom">MATCH</div>
+            </div>
+            <p class="hero-tagline">TODOS LOS PLUGINS CON SUS ENLACES DE DESCARGA, ESPECIFICACIONES, EXPLICACIONES DE FUNCIONAMIENTO Y RECOMENDACIONES DE USO EN UN SOLO LUGAR.</p>
+            <div class="hero-actions">
+              <a class="hero-button primary" href="plugins.html">VER CATÁLOGO</a>
+              <a class="hero-button secondary" href="#categories">EXPLORAR FAMILIAS</a>
+            </div>
+          </div>
+
+          <aside class="hero-side-panel" aria-label="Resumen de la plataforma">
+            <p class="hero-side-kicker">QUÉ ENCUENTRAS AQUÍ</p>
+            <h2>Aprende qué hace cada plugin, cuándo usarlo y cómo integrarlo dentro de una cadena de mezcla o producción.</h2>
+            <ul class="hero-points">
+              <li>Catálogo dinámico por familia, tipo, subgrupo y desarrollador.</li>
+              <li>Módulos visuales con imágenes reales, descripciones y recomendaciones de uso.</li>
+              <li>Explicaciones interactivas para controles y funciones clave.</li>
+            </ul>
+            <div class="hero-stats">
+              <div class="hero-stat"><strong>111</strong><span>MÓDULOS</span></div>
+              <div class="hero-stat"><strong>4</strong><span>MARCAS</span></div>
+              <div class="hero-stat"><strong>40</strong><span>SUBGRUPOS</span></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell monthly-section monthly-community-section" id="monthly" aria-labelledby="monthlyTitle" data-monthly-home></section>
+
+    <section class="section-shell saved-section" id="savedSection" hidden aria-labelledby="savedSectionTitle">
+      <div class="content-section-heading saved-heading">
+        <div>
+          <span class="section-kicker">TU BIBLIOTECA LOCAL</span>
+          <h2 id="savedSectionTitle">TUS PLUGINS GUARDADOS</h2>
+        </div>
+        <div class="saved-heading-actions">
+          <p>Accede rápidamente a los plugins que marcaste para volver a estudiar, comparar o descargar más adelante.</p>
+          <a class="saved-catalog-link" href="plugins.html?guardados=1">VER GUARDADOS EN CATÁLOGO →</a>
+        </div>
+      </div>
+      <div class="saved-home-summary">
+        <span id="savedHomeCount">0 GUARDADOS</span>
+        <button class="saved-clear-button" id="clearSavedPlugins" type="button">BORRAR GUARDADOS</button>
+      </div>
+      <div class="saved-grid" id="savedGrid"></div>
+    </section>
+
+    <section class="section-shell recent-section" id="recentSection" hidden aria-labelledby="recentSectionTitle">
+      <div class="content-section-heading recent-heading">
+        <div>
+          <span class="section-kicker">TU ACTIVIDAD LOCAL</span>
+          <h2 id="recentSectionTitle">CONTINÚA EXPLORANDO</h2>
+        </div>
+        <div class="recent-heading-actions">
+          <p>Retoma el último módulo que abriste o vuelve rápidamente a los plugins que exploraste recientemente.</p>
+          <button class="recent-clear-button" id="clearRecentHistory" type="button">BORRAR HISTORIAL</button>
+        </div>
+      </div>
+      <div class="continue-card" id="continueCard"></div>
+      <div class="recent-subheading" id="recentSubheading" hidden>
+        <span>VISTOS RECIENTEMENTE</span>
+        <span id="recentCount"></span>
+      </div>
+      <div class="recent-grid" id="recentGrid"></div>
+    </section>
+
+    <section class="section-shell category-section" id="categories" aria-labelledby="categoryExplorerTitle">
+      <h2 class="sr-only" id="categoryExplorerTitle">Explorar plugins</h2>
+      <div class="filter-tabs home-catalog-bar" aria-label="Explorador de plugins">
+        <span class="filter-tab active">EXPLORAR POR FAMILIA</span>
+        <a class="filter-tab catalog-link-tab" href="plugins.html">VER CATÁLOGO COMPLETO →</a>
+      </div>
+
+      <div class="categories-grid" id="categoryGrid"></div>
+      <p class="empty-state" id="emptyState" hidden>No encontramos resultados con esa búsqueda.</p>
+    </section>
+
+    <section class="section-shell video-hub-section" id="videos" aria-labelledby="videoHubTitle">
+      <div class="content-section-heading video-hub-heading">
+        <div>
+          <span class="section-kicker">APRENDE · ESCUCHA · COMPARA</span>
+          <h2 id="videoHubTitle">VIDEOS RECOMENDADOS</h2>
+        </div>
+        <p>Selección de contenido para complementar los módulos de PLUGIN MATCH con ejemplos, técnicas y referencias de producción musical.</p>
+      </div>
+      <div class="video-grid" id="videoHubGrid"></div>
+    </section>
+
+    <section class="section-shell contact-section" aria-label="Contacto y redes de PLUGIN MATCH">
+      <div class="contact-grid">
+        <a class="contact-card instagram-card" id="instagramCard" href="https://www.instagram.com/pluginmatch?cnvx=MXB6OXlwd2Z1YThxNg%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener noreferrer" aria-labelledby="instagramTitle">
+          <div class="contact-mark instagram-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64" role="img">
+              <rect x="9" y="9" width="46" height="46" rx="14"></rect>
+              <circle cx="32" cy="32" r="11"></circle>
+              <circle class="instagram-dot" cx="46.5" cy="17.5" r="3"></circle>
+            </svg>
+          </div>
+          <div class="contact-copy instagram-copy">
+            <span class="section-kicker">PLUGIN MATCH EN INSTAGRAM</span>
+            <h2 id="instagramTitle">@pluginmatch</h2>
+            <p>Novedades, módulos, recomendaciones y contenido visual de producción musical.</p>
+          </div>
+          <span class="contact-cta instagram-cta">SEGUIR EN INSTAGRAM ↗</span>
+        </a>
+
+        <a class="contact-card email-card" href="mailto:TEAM@PLUGIN-MATCH.com" aria-labelledby="emailTitle">
+          <div class="contact-mark email-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64" role="img">
+              <rect x="8" y="13" width="48" height="38" rx="8"></rect>
+              <path d="M11 18l21 17 21-17"></path>
+            </svg>
+          </div>
+          <div class="contact-copy email-copy">
+            <span class="section-kicker">CONTACTO CORPORATIVO</span>
+            <h2 id="emailTitle">TEAM@PLUGIN-MATCH.com</h2>
+            <p>Consultas, colaboraciones, soporte y comunicaciones oficiales de PLUGIN MATCH.</p>
+          </div>
+          <span class="contact-cta email-cta">ESCRIBIR UN EMAIL ↗</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <a class="dev-studio-launch" href="studio.html">DEV STUDIO</a>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="module-defaults.js"></script>
+  <script src="catalogo-inicial.js"></script>
+  <script src="excel-importer.js"></script>
+  <script src="studio-storage.js"></script>
+  <script src="local-activity.js"></script>
+  <script src="public-catalog.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="auth-config.js"></script>
+  <script src="auth.js"></script>
+  <script src="cloud-library.js"></script>
+  <script src="monthly-voting.js"></script>
+  <script src="smart-search.js"></script>
+  <script src="ui.js"></script>
+  <script src="social-content.js"></script>
+  <script src="app.js?v=1.5.4.3"></script>
+</body>
+</html>
