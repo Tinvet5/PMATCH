@@ -27,3 +27,8 @@ The current static GitHub catalogue remains active for modules that Cloud Studio
 ## Existing systems retained
 
 Accounts, branded Auth email flow, Cloud Personal Library, comments, threaded replies, reactions, reporting, Top-3 monthly voting, Community Ratings, comparison, Quick Preview, Smart Search and the v1.5.4.3 family-thumbnail crop fixes remain included.
+
+
+## v1.7.0 — Noticias / Article Studio
+
+The editorial system is now cloud-published through Supabase. Run `supabase-schema-v1.7.0.sql` once, then use `article-studio.html` with an existing Studio Admin account. Public articles are available at `noticias.html`.

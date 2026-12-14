@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=1.6.0" />
+  <link rel="stylesheet" href="styles.css?v=1.7.0" />
   <link rel="stylesheet" href="compare.css" />
   <link rel="stylesheet" href="account.css" />
   <link rel="stylesheet" href="community-ratings.css" />
@@ -22,6 +22,7 @@
     <a class="site-brand" href="index.html"><span>PLUGIN MATCH</span><small>Audio learning platform</small></a>
     <nav class="main-nav" aria-label="Navegación principal">
       <a href="plugins.html">CATÁLOGO</a>
+      <a href="noticias.html">NOTICIAS</a>
       <a class="is-current" href="compare.html">COMPARAR</a>
       <a href="index.html#categories">FAMILIAS</a>
     </nav>
@@ -39,10 +40,12 @@
       <div class="mobile-nav-top"><strong>PLUGIN MATCH</strong><button id="mobileNavClose" class="mobile-nav-close" type="button" aria-label="Cerrar menú">×</button></div>
       <nav aria-label="Navegación móvil">
         <a href="plugins.html">CATÁLOGO <span>→</span></a>
+        <a href="noticias.html">NOTICIAS <span>→</span></a>
         <a href="compare.html">COMPARAR <span>→</span></a>
         <a href="index.html#categories">FAMILIAS <span>→</span></a>
       </nav>
-      <a class="mobile-studio-link" href="studio.html">DEV STUDIO</a>
+      <a class="mobile-studio-link" data-studio-admin-link href="studio.html" hidden>DEV STUDIO</a>
+      <a class="mobile-studio-link" data-studio-admin-link href="article-studio.html" hidden>ARTICLE STUDIO</a>
     </div>
   </div>
 
@@ -76,7 +79,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="auth-config.js"></script>
   <script src="auth.js"></script>
-  <script src="studio-admin-link.js?v=1.6.0"></script>
+  <script src="studio-admin-link.js?v=1.7.0"></script>
   <script src="cloud-library.js"></script>
   <script src="smart-search.js"></script>
   <script src="ui.js"></script>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <script src="preview-stability.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Artículo editorial de PLUGIN MATCH." />
+  <title>Artículo · PLUGIN MATCH</title>
+  <link rel="icon" href="assets/brand/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/brand/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/brand/favicon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=1.7.0" />
+  <link rel="stylesheet" href="account.css" />
+  <link rel="stylesheet" href="community.css" />
+  <link rel="stylesheet" href="article.css?v=1.7.0" />
+</head>
+<body data-page="article">
+  <header class="site-header compact-header">
+    <a class="site-brand" href="index.html"><span>PLUGIN MATCH</span><small>Audio learning platform</small></a>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a href="plugins.html">CATÁLOGO</a><a class="is-current" href="noticias.html">NOTICIAS</a><a href="index.html#monthly">DESTACADOS</a><a href="index.html#categories">FAMILIAS</a>
+    </nav>
+    <button class="avatar-button" type="button" aria-label="Cuenta" data-account-placeholder><span class="avatar-head"></span><span class="avatar-body"></span></button>
+    <button class="mobile-menu-button" id="mobileMenuButton" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileNavPanel"><span></span><span></span></button>
+  </header>
+  <div class="mobile-nav-panel" id="mobileNavPanel" hidden><button class="mobile-nav-backdrop" type="button" data-mobile-nav-dismiss aria-label="Cerrar menú"></button><div class="mobile-nav-sheet"><div class="mobile-nav-top"><strong>PLUGIN MATCH</strong><button id="mobileNavClose" class="mobile-nav-close" type="button" aria-label="Cerrar menú">×</button></div><nav><a href="plugins.html">CATÁLOGO <span>→</span></a><a href="noticias.html">NOTICIAS <span>→</span></a><a href="index.html#monthly">DESTACADOS <span>→</span></a><a href="index.html#categories">FAMILIAS <span>→</span></a></nav><a class="mobile-studio-link" data-studio-admin-link href="studio.html" hidden>DEV STUDIO</a><a class="mobile-studio-link" data-studio-admin-link href="article-studio.html" hidden>ARTICLE STUDIO</a></div></div>
+
+  <main class="article-page" id="articlePage">
+    <div class="article-loading" id="articleLoading">Cargando artículo…</div>
+    <article id="articleContent" hidden>
+      <header class="article-header section-shell">
+        <a class="article-back" href="noticias.html">← VOLVER A NOTICIAS</a>
+        <div class="article-header-grid">
+          <div class="article-header-copy"><span class="article-category" id="articleCategory"></span><h1 id="articleTitle"></h1><p class="article-subtitle" id="articleSubtitle"></p><div class="article-byline"><span id="articleAuthor"></span><span>·</span><span id="articleDate"></span></div></div>
+          <p class="article-excerpt" id="articleExcerpt"></p>
+        </div>
+      </header>
+      <div class="article-hero section-shell" id="articleHero" hidden><img id="articleHeroImage" alt=""></div>
+      <div class="article-body section-shell" id="articleBody"></div>
+      <section class="article-community section-shell" id="articleCommunity"></section>
+    </article>
+    <section class="article-error section-shell" id="articleError" hidden><strong>ARTÍCULO NO DISPONIBLE</strong><p>La publicación no existe, fue retirada o todavía no está publicada.</p><a href="noticias.html">VOLVER A NOTICIAS →</a></section>
+  </main>
+
+  <a class="dev-studio-launch" data-studio-admin-link href="article-studio.html" hidden>ARTICLE STUDIO</a>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="auth-config.js"></script><script src="auth.js"></script><script src="studio-admin-link.js?v=1.7.0"></script><script src="ui.js"></script><script src="article.js?v=1.7.0"></script><script src="article-community.js?v=1.7.0"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <script src="preview-stability.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Noticias, artículos y análisis de producción musical en PLUGIN MATCH." />
+  <title>Noticias · PLUGIN MATCH</title>
+  <link rel="icon" href="assets/brand/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/brand/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/brand/favicon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=1.7.0" />
+  <link rel="stylesheet" href="account.css" />
+  <link rel="stylesheet" href="noticias.css?v=1.7.0" />
+</head>
+<body data-page="news">
+  <header class="site-header compact-header">
+    <a class="site-brand" href="index.html"><span>PLUGIN MATCH</span><small>Audio learning platform</small></a>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a href="plugins.html">CATÁLOGO</a>
+      <a class="is-current" href="noticias.html">NOTICIAS</a>
+      <a href="index.html#monthly">DESTACADOS</a>
+      <a href="index.html#categories">FAMILIAS</a>
+    </nav>
+    <label class="search-shell header-search" aria-label="Buscar noticias">
+      <span class="search-icon" aria-hidden="true"></span>
+      <input id="newsHeaderSearch" type="search" placeholder="BUSCAR NOTICIAS" autocomplete="off" />
+    </label>
+    <button class="avatar-button" type="button" aria-label="Cuenta" data-account-placeholder><span class="avatar-head"></span><span class="avatar-body"></span></button>
+    <button class="mobile-menu-button" id="mobileMenuButton" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileNavPanel"><span></span><span></span></button>
+  </header>
+
+  <div class="mobile-nav-panel" id="mobileNavPanel" hidden>
+    <button class="mobile-nav-backdrop" type="button" data-mobile-nav-dismiss aria-label="Cerrar menú"></button>
+    <div class="mobile-nav-sheet">
+      <div class="mobile-nav-top"><strong>PLUGIN MATCH</strong><button id="mobileNavClose" class="mobile-nav-close" type="button" aria-label="Cerrar menú">×</button></div>
+      <nav aria-label="Navegación móvil">
+        <a href="plugins.html">CATÁLOGO <span>→</span></a>
+        <a href="noticias.html">NOTICIAS <span>→</span></a>
+        <a href="index.html#monthly">DESTACADOS <span>→</span></a>
+        <a href="index.html#categories">FAMILIAS <span>→</span></a>
+      </nav>
+      <a class="mobile-studio-link" data-studio-admin-link href="studio.html" hidden>DEV STUDIO</a>
+      <a class="mobile-studio-link" data-studio-admin-link href="article-studio.html" hidden>ARTICLE STUDIO</a>
+    </div>
+  </div>
+
+  <main class="news-page">
+    <section class="news-hero section-shell">
+      <p class="news-kicker">PLUGIN MATCH EDITORIAL</p>
+      <div class="news-hero-grid">
+        <div><h1>NOTICIAS<br>& ARTÍCULOS</h1></div>
+        <p>Actualidad, producción musical, plugins, industria, entrevistas y contenido editorial seleccionado por PLUGIN MATCH.</p>
+      </div>
+    </section>
+
+    <section class="news-controls section-shell" aria-label="Filtros de noticias">
+      <div class="news-categories" id="newsCategories"></div>
+      <label class="news-search"><span>BUSCAR</span><input id="newsSearch" type="search" placeholder="Título, autor, categoría…" autocomplete="off"></label>
+    </section>
+
+    <section class="section-shell news-featured" id="newsFeatured" hidden></section>
+
+    <section class="section-shell news-list-section">
+      <div class="news-section-head"><span>PUBLICACIONES</span><strong id="newsCount">0</strong></div>
+      <div class="news-grid" id="newsGrid" aria-live="polite"><div class="news-loading">Cargando publicaciones…</div></div>
+      <div class="news-empty" id="newsEmpty" hidden><strong>SIN PUBLICACIONES</strong><p>No encontramos artículos con esos filtros.</p></div>
+    </section>
+  </main>
+
+  <a class="dev-studio-launch" data-studio-admin-link href="article-studio.html" hidden>ARTICLE STUDIO</a>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="auth-config.js"></script>
+  <script src="auth.js"></script>
+  <script src="studio-admin-link.js?v=1.7.0"></script>
+  <script src="ui.js"></script>
+  <script src="noticias.js?v=1.7.0"></script>
+</body>
+</html>

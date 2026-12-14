@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Article Studio · PLUGIN MATCH</title>
+  <link rel="icon" href="assets/brand/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=1.7.0" />
+  <link rel="stylesheet" href="account.css" />
+  <link rel="stylesheet" href="article-studio.css?v=1.7.0" />
+</head>
+<body class="article-studio-body">
+  <div class="article-studio-gate" id="articleStudioGate">
+    <div class="article-studio-gate-card"><span>PLUGIN MATCH · ARTICLE STUDIO</span><h1 id="articleStudioGateTitle">Verificando acceso</h1><p id="articleStudioGateText">Comprobando tu cuenta y permisos de edición.</p><button id="articleStudioGateAction" type="button" hidden>INICIAR SESIÓN</button></div>
+  </div>
+
+  <header class="article-studio-header">
+    <div><a href="index.html">PLUGIN MATCH</a><span>ARTICLE STUDIO</span></div>
+    <nav><a href="noticias.html" target="_blank">VER NOTICIAS ↗</a><a href="studio.html">PLUGIN STUDIO</a><button class="avatar-button" type="button" aria-label="Cuenta" data-account-placeholder><span class="avatar-head"></span><span class="avatar-body"></span></button></nav>
+  </header>
+
+  <main class="article-studio-layout">
+    <aside class="article-library">
+      <div class="article-library-head"><div><span>EDITORIAL</span><strong>ARTÍCULOS</strong></div><button id="newArticleBtn" type="button">+ NUEVO</button></div>
+      <label class="article-library-search"><input id="articleLibrarySearch" type="search" placeholder="Buscar artículo…"></label>
+      <div class="article-library-list" id="articleLibraryList"></div>
+    </aside>
+
+    <section class="article-editor">
+      <div class="article-editor-topbar">
+        <div><span id="articleStatusLabel">SIN SELECCIÓN</span><small id="articleStatusMeta">Selecciona o crea un artículo</small></div>
+        <div class="article-editor-actions"><button id="historyArticleBtn" class="secondary" type="button" disabled>HISTORIAL</button><button id="unpublishArticleBtn" class="danger" type="button" disabled>DESPUBLICAR</button><button id="saveArticleBtn" class="secondary" type="button" disabled>GUARDAR BORRADOR</button><button id="publishArticleBtn" class="primary" type="button" disabled>PUBLICAR</button></div>
+      </div>
+
+      <div class="article-editor-scroll">
+        <section class="article-editor-section">
+          <div class="article-section-heading"><span>01</span><div><strong>IDENTIDAD DEL ARTÍCULO</strong><small>Metadatos visibles y organización editorial.</small></div></div>
+          <div class="article-field-grid two"><label><span>Título</span><input id="articleTitleInput" type="text" maxlength="180"></label><label><span>Slug</span><input id="articleSlugInput" type="text" maxlength="180" placeholder="mi-articulo"></label></div>
+          <label><span>Subtítulo</span><input id="articleSubtitleInput" type="text" maxlength="260"></label>
+          <label><span>Extracto</span><textarea id="articleExcerptInput" rows="3" maxlength="420" placeholder="Resumen corto para Noticias y previsualizaciones."></textarea></label>
+          <div class="article-field-grid three"><label><span>Categoría</span><select id="articleCategoryInput"><option>PRODUCCIÓN MUSICAL</option><option>PLUGINS</option><option>INDUSTRIA</option><option>TUTORIALES</option><option>EDITORIAL</option><option>ENTREVISTAS</option></select></label><label><span>Autor</span><input id="articleAuthorInput" type="text" maxlength="80" value="PLUGIN MATCH"></label><label><span>Tags</span><input id="articleTagsInput" type="text" placeholder="mezcla, mastering, plugins"></label></div>
+        </section>
+
+        <section class="article-editor-section">
+          <div class="article-section-heading"><span>02</span><div><strong>IMAGEN PRINCIPAL</strong><small>La imagen se alojará en Supabase Storage al guardar el borrador.</small></div></div>
+          <div class="hero-upload-grid"><label class="article-upload-zone"><input id="heroImageInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden><strong>SUBIR HERO IMAGE</strong><span>PNG · JPG · WEBP · GIF</span></label><div class="hero-preview" id="heroPreview"><span>SIN IMAGEN</span></div></div>
+        </section>
+
+        <section class="article-editor-section">
+          <div class="article-section-heading article-block-heading"><span>03</span><div><strong>CUERPO DEL ARTÍCULO</strong><small>Construye el artículo con bloques editables y reordenables.</small></div></div>
+          <div class="article-block-toolbar"><button type="button" data-add-block="paragraph">+ PÁRRAFO</button><button type="button" data-add-block="heading">+ TÍTULO</button><button type="button" data-add-block="quote">+ CITA</button><button type="button" data-add-block="image">+ IMAGEN</button><button type="button" data-add-block="video">+ VIDEO</button></div>
+          <div class="article-block-list" id="articleBlockList"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div class="article-history-modal" id="articleHistoryModal" hidden><button class="article-history-backdrop" type="button" data-history-close></button><section class="article-history-dialog"><header><div><span>ARTICLE STUDIO</span><h2>HISTORIAL</h2></div><button type="button" data-history-close>×</button></header><div id="articleHistoryList"></div></section></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="auth-config.js"></script><script src="auth.js"></script><script src="article-studio.js?v=1.7.0"></script>
+</body>
+</html>

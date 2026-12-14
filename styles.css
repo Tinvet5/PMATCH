@@ -2743,3 +2743,8 @@ body.has-compare-tray .generated-module { padding-bottom: 100px; }
 
 /* v1.6.0 — DEV STUDIO discovery is admin-only. */
 .dev-studio-launch[hidden] { display: none !important; }
+
+
+/* v1.7.0 — four-item primary navigation */
+.main-nav { grid-template-columns: repeat(4, minmax(104px, 1fr)); max-width: 700px; }
+@media (max-width: 1250px) { .main-nav { max-width: 620px; grid-template-columns: repeat(4, minmax(94px, 1fr)); } }

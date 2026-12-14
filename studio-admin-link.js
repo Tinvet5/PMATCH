@@ -1,5 +1,5 @@
 (() => {
-  const links = [...document.querySelectorAll('.dev-studio-launch')];
+  const links = [...document.querySelectorAll('.dev-studio-launch, [data-studio-admin-link]')];
   const Auth = window.PluginMatchAuth;
   if (!links.length || !Auth) return;
 

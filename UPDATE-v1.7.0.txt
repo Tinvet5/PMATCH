@@ -1,0 +1,10 @@
+PLUGIN MATCH v1.7.0 — NOTICIAS + ARTICLE STUDIO
+
+INSTALL ORDER
+1. In Supabase SQL Editor, run supabase-schema-v1.7.0.sql once.
+2. Copy every file in this update package over the root of the existing GitHub repository.
+3. Commit/push the overwrite.
+4. Sign in with an existing Studio Admin account.
+5. Open article-studio.html and publish a test article.
+
+No new API keys or admin promotion are required.

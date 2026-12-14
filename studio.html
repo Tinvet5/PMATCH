@@ -12,21 +12,22 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto+Condensed:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=1.6.1" />
-  <link rel="stylesheet" href="studio.css?v=1.6.1" />
+  <link rel="stylesheet" href="styles.css?v=1.7.0" />
+  <link rel="stylesheet" href="studio.css?v=1.7.0" />
   <link rel="stylesheet" href="account.css" />
-  <link rel="stylesheet" href="cloud-studio.css?v=1.6.1" />
+  <link rel="stylesheet" href="cloud-studio.css?v=1.7.0" />
 </head>
 <body class="studio-body" data-page="studio">
   <header class="studio-topbar">
     <div class="studio-brand">
       <span class="studio-badge">DEV</span>
-      <strong>PLUGIN MATCH STUDIO <span class="studio-version">v1.6.0</span></strong>
+      <strong>PLUGIN MATCH STUDIO <span class="studio-version">v1.7.0</span></strong>
       <span class="studio-unsaved" id="saveState">Guardado localmente</span>
     </div>
     <div class="studio-top-actions">
       <a class="studio-button ghost" href="index.html">Inicio</a>
       <a class="studio-button ghost" href="plugins.html">Ver catálogo</a>
+      <a class="studio-button ghost" href="article-studio.html">Article Studio</a>
       <button class="studio-button ghost" id="newModuleBtn" type="button">Nuevo módulo</button>
       <button class="studio-button ghost excel-action" id="excelImportBtn" type="button">Importar Excel</button>
       <button class="studio-button ghost" id="importBtn" type="button">Importar JSON</button>
@@ -61,7 +62,7 @@
   <div class="studio-cloud-gate" id="studioCloudGate">
     <section class="studio-cloud-gate-card" role="status" aria-live="polite">
       <img src="assets/brand/plugin-match-logo.webp" alt="PLUGIN MATCH" />
-      <span class="eyebrow">CLOUD STUDIO · v1.6.0</span>
+      <span class="eyebrow">CLOUD STUDIO · v1.7.0</span>
       <h1 id="studioGateTitle">Verificando acceso</h1>
       <p id="studioGateText">Conectando con la cuenta de PLUGIN MATCH y comprobando permisos de publicación.</p>
       <button class="studio-button primary" id="studioGateAction" type="button" hidden>Iniciar sesión</button>
@@ -394,7 +395,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="auth-config.js"></script>
   <script src="auth.js"></script>
-  <script src="studio.js?v=1.6.0"></script>
-  <script src="cloud-studio.js?v=1.6.0"></script>
+  <script src="studio.js?v=1.7.0"></script>
+  <script src="cloud-studio.js?v=1.7.0"></script>
 </body>
 </html>

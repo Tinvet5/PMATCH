@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500;1,600;1,700&family=Roboto+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=1.6.0" />
+  <link rel="stylesheet" href="styles.css?v=1.7.0" />
   <link rel="stylesheet" href="account.css" />
   <link rel="stylesheet" href="monthly-voting.css" />
 </head>
@@ -21,6 +21,7 @@
     <a class="site-brand" href="index.html" aria-current="page"><span>PLUGIN MATCH</span><small>Audio learning platform</small></a>
     <nav class="main-nav" aria-label="Navegación principal">
       <a href="plugins.html">CATÁLOGO</a>
+      <a href="noticias.html">NOTICIAS</a>
       <a href="#monthly">DESTACADOS</a>
       <a href="#categories">FAMILIAS</a>
     </nav>
@@ -45,10 +46,12 @@
       </div>
       <nav aria-label="Navegación móvil">
         <a href="plugins.html">CATÁLOGO <span>→</span></a>
+        <a href="noticias.html">NOTICIAS <span>→</span></a>
         <a href="#monthly" data-mobile-nav-dismiss>DESTACADOS <span>→</span></a>
         <a href="#categories" data-mobile-nav-dismiss>FAMILIAS <span>→</span></a>
       </nav>
-      <a class="mobile-studio-link" href="studio.html">DEV STUDIO</a>
+      <a class="mobile-studio-link" data-studio-admin-link href="studio.html" hidden>DEV STUDIO</a>
+      <a class="mobile-studio-link" data-studio-admin-link href="article-studio.html" hidden>ARTICLE STUDIO</a>
     </div>
   </div>
 
@@ -197,7 +200,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="auth-config.js"></script>
   <script src="auth.js"></script>
-  <script src="studio-admin-link.js?v=1.6.0"></script>
+  <script src="studio-admin-link.js?v=1.7.0"></script>
   <script src="cloud-library.js"></script>
   <script src="monthly-voting.js"></script>
   <script src="smart-search.js"></script>
