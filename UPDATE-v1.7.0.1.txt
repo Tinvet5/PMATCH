@@ -1,0 +1,5 @@
+PLUGIN MATCH v1.7.0.1 — ARTICLE STUDIO SCROLL HOTFIX
+
+Drop these files over the root of your existing v1.7.0 GitHub repository and overwrite matching files.
+
+No Supabase SQL is required.
