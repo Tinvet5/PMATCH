@@ -434,13 +434,16 @@
     const description = String(module.description || '').trim();
     const learning = learningMeta(module);
     const rating = Math.max(0, Math.min(5, Number(module.rating) || 0));
+    const community = communityRatings.get(module.id);
     return `
-      <article class="plugin-catalog-card${viewed ? ' is-viewed' : ''}${savedIds.has(module.id) ? ' is-saved' : ''}">
+      <article class="plugin-catalog-card plugin-catalog-card-refined${viewed ? ' is-viewed' : ''}${savedIds.has(module.id) ? ' is-saved' : ''}">
         <button class="plugin-card-save" type="button" data-save-plugin="${escapeHTML(module.id)}" aria-pressed="${savedIds.has(module.id) ? 'true' : 'false'}" aria-label="${savedIds.has(module.id) ? 'Quitar' : 'Guardar'} ${escapeHTML(module.name)}" title="${savedIds.has(module.id) ? 'Quitar de guardados' : 'Guardar plugin'}">
           ${bookmarkIcon(savedIds.has(module.id))}
         </button>
         <a class="plugin-card-visual" href="module.html?id=${encodeURIComponent(module.id)}" aria-label="Abrir ${escapeHTML(module.name)}">
-          <img src="${escapeHTML(imageSrc)}" alt="${escapeHTML(hasRealImage ? `Interfaz de ${module.name}` : family.label)}" loading="lazy"${hasRealImage ? ` style="${thumbnailStyle(module)}"` : ''} />
+          <div class="plugin-card-visual-stage">
+            <img src="${escapeHTML(imageSrc)}" alt="${escapeHTML(hasRealImage ? `Interfaz de ${module.name}` : family.label)}" loading="lazy"${hasRealImage ? ` style="${thumbnailStyle(module)}"` : ''} />
+          </div>
           ${smartBadgeMarkup(module)}
           ${hasRealImage ? '' : '<span class="image-pending-badge">IMAGEN PENDIENTE</span>'}
           <span class="plugin-card-open-cue" aria-hidden="true">ABRIR <strong>↗</strong></span>
@@ -451,7 +454,7 @@
             <div class="plugin-card-state-row">
               ${viewed ? '<span class="plugin-card-viewed"><span aria-hidden="true">✓</span> VISTO</span>' : ''}
               ${rating > 0 ? `<span class="plugin-card-rating" title="Valoración editorial PLUGIN MATCH">PM ★ ${rating.toFixed(1)}</span>` : ''}
-              ${communityRatings.get(module.id)?.count ? `<span class="plugin-card-rating catalog-community-rating" title="Valoración de la comunidad">COM ★ ${communityRatings.get(module.id).average.toFixed(1)}</span>` : ''}
+              ${community?.count ? `<span class="plugin-card-rating catalog-community-rating" title="Valoración de la comunidad">COM ★ ${community.average.toFixed(1)}</span>` : ''}
             </div>
           </div>
           <h2><a href="module.html?id=${encodeURIComponent(module.id)}">${highlightSearch(module.name)}</a></h2>
@@ -459,11 +462,11 @@
           ${learning ? `<p class="plugin-card-learning">${escapeHTML(learning)}</p>` : ''}
           <p class="plugin-card-description">${escapeHTML(description)}</p>
           <div class="plugin-card-footer">
-            <span>${escapeHTML(family.label)}</span>
+            <span class="plugin-card-family-chip">${escapeHTML(family.label)}</span>
             <div class="plugin-card-footer-actions">
               <button class="plugin-card-preview" type="button" data-preview-plugin="${escapeHTML(module.id)}">VISTA RÁPIDA</button>
               <button class="plugin-card-compare${compareIds.has(module.id) ? ' is-selected' : ''}" type="button" data-compare-plugin="${escapeHTML(module.id)}" aria-pressed="${compareIds.has(module.id) ? 'true' : 'false'}">${compareIds.has(module.id) ? 'EN COMPARACIÓN ✓' : 'COMPARAR +'}</button>
-              <a href="module.html?id=${encodeURIComponent(module.id)}">VER MÓDULO →</a>
+              <a class="plugin-card-primary-link" href="module.html?id=${encodeURIComponent(module.id)}">VER MÓDULO →</a>
             </div>
           </div>
         </div>

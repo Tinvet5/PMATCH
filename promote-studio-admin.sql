@@ -5,7 +5,7 @@
 insert into public.studio_admins (user_id, role, active)
 select id, 'owner', true
 from auth.users
-where lower(email) = lower('team@plugin-match.com')
+where lower(email) = lower('YOUR-PLUGIN-MATCH-LOGIN@EXAMPLE.COM')
 on conflict (user_id)
 do update set
   role = 'owner',

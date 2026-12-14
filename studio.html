@@ -12,10 +12,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto+Condensed:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=1.6.0" />
-  <link rel="stylesheet" href="studio.css" />
+  <link rel="stylesheet" href="styles.css?v=1.6.1" />
+  <link rel="stylesheet" href="studio.css?v=1.6.1" />
   <link rel="stylesheet" href="account.css" />
-  <link rel="stylesheet" href="cloud-studio.css?v=1.6.0" />
+  <link rel="stylesheet" href="cloud-studio.css?v=1.6.1" />
 </head>
 <body class="studio-body" data-page="studio">
   <header class="studio-topbar">
@@ -177,12 +177,21 @@
             <div class="thumbnail-editor-head">
               <div>
                 <strong>Miniatura del catálogo</strong>
-                <span>Ajusta esta vista sin modificar la imagen ni las etiquetas del módulo.</span>
+                <span>Ahora puedes arrastrar la imagen directamente sobre la vista previa y usar la rueda del mouse para hacer zoom.</span>
               </div>
+              <span class="thumbnail-editor-hint">Arrastra · rueda = zoom · doble clic = restablecer</span>
             </div>
-            <div class="thumbnail-preview" id="thumbnailPreview">
-              <div class="thumbnail-preview-empty" id="thumbnailPreviewEmpty">Sube una imagen para previsualizar la miniatura.</div>
-              <img id="thumbnailPreviewImage" alt="Vista previa de miniatura" hidden />
+            <div class="thumbnail-preview-shell">
+              <div class="thumbnail-preview" id="thumbnailPreview">
+                <div class="thumbnail-preview-grid" aria-hidden="true"></div>
+                <div class="thumbnail-preview-empty" id="thumbnailPreviewEmpty">Sube una imagen para previsualizar la miniatura.</div>
+                <img id="thumbnailPreviewImage" alt="Vista previa de miniatura" hidden />
+                <div class="thumbnail-preview-card-copy" aria-hidden="true">
+                  <span class="thumbnail-preview-kicker" id="thumbnailPreviewDeveloper">DESARROLLADOR</span>
+                  <strong id="thumbnailPreviewCardTitle">Nombre del plugin</strong>
+                  <span class="thumbnail-preview-meta" id="thumbnailPreviewMeta">Tipo · Subgrupo</span>
+                </div>
+              </div>
             </div>
             <label class="studio-field"><span>Ajuste</span>
               <select id="thumbnailFit" class="studio-select">
@@ -190,7 +199,7 @@
                 <option value="cover">Rellenar — ocupar todo el marco</option>
               </select>
             </label>
-            <label class="studio-range"><span>Zoom de miniatura <output id="thumbnailZoomValue">100%</output></span><input id="thumbnailZoom" type="range" min="50" max="250" value="100" /></label>
+            <label class="studio-range"><span>Zoom de miniatura <output id="thumbnailZoomValue">100%</output></span><input id="thumbnailZoom" type="range" min="40" max="300" value="100" /></label>
             <label class="studio-range"><span>Horizontal <output id="thumbnailOffsetXValue">0%</output></span><input id="thumbnailOffsetX" type="range" min="-50" max="50" value="0" /></label>
             <label class="studio-range"><span>Vertical <output id="thumbnailOffsetYValue">0%</output></span><input id="thumbnailOffsetY" type="range" min="-50" max="50" value="0" /></label>
             <button class="studio-button wide ghost" id="resetThumbnailBtn" type="button">Restablecer miniatura</button>

@@ -56,6 +56,9 @@
     thumbnailPreview: $('#thumbnailPreview'),
     thumbnailPreviewImage: $('#thumbnailPreviewImage'),
     thumbnailPreviewEmpty: $('#thumbnailPreviewEmpty'),
+    thumbnailPreviewDeveloper: $('#thumbnailPreviewDeveloper'),
+    thumbnailPreviewCardTitle: $('#thumbnailPreviewCardTitle'),
+    thumbnailPreviewMeta: $('#thumbnailPreviewMeta'),
     thumbnailFit: $('#thumbnailFit'),
     thumbnailZoom: $('#thumbnailZoom'),
     thumbnailOffsetX: $('#thumbnailOffsetX'),
@@ -388,7 +391,7 @@
   function thumbnailSettings() {
     const thumb = state.module?.image?.thumbnail || {};
     return {
-      zoom: Math.max(0.5, Math.min(2.5, Number(thumb.zoom) || 1)),
+      zoom: Math.max(0.4, Math.min(3, Number(thumb.zoom) || 1)),
       offsetX: Math.max(-50, Math.min(50, Number(thumb.offsetX) || 0)),
       offsetY: Math.max(-50, Math.min(50, Number(thumb.offsetY) || 0)),
       fit: thumb.fit === 'cover' ? 'cover' : 'contain'
@@ -398,6 +401,10 @@
   function renderThumbnailPreview() {
     if (!els.thumbnailPreviewImage || !els.thumbnailPreviewEmpty) return;
     const src = state.module?.image?.src || '';
+    const meta = [state.module?.category, state.module?.subtype].filter(Boolean).join(' · ') || 'Tipo · Subgrupo';
+    if (els.thumbnailPreviewDeveloper) els.thumbnailPreviewDeveloper.textContent = state.module?.developer || 'DESARROLLADOR';
+    if (els.thumbnailPreviewCardTitle) els.thumbnailPreviewCardTitle.textContent = state.module?.name || 'Nombre del plugin';
+    if (els.thumbnailPreviewMeta) els.thumbnailPreviewMeta.textContent = meta;
     els.thumbnailPreviewEmpty.hidden = Boolean(src);
     els.thumbnailPreviewImage.hidden = !src;
     if (!src) return;
@@ -793,6 +800,52 @@
     els.thumbnailZoom.value = 100;
     els.thumbnailOffsetX.value = 0;
     els.thumbnailOffsetY.value = 0;
+    updateThumbnailFromSettings();
+  }
+
+  let thumbnailDrag = null;
+
+  function clamp(value, min, max) {
+    return Math.max(min, Math.min(max, value));
+  }
+
+  function startThumbnailDrag(event) {
+    if (!state.module?.image?.src || !els.thumbnailPreview || !els.thumbnailPreviewImage || els.thumbnailPreviewImage.hidden) return;
+    thumbnailDrag = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      offsetX: Number(els.thumbnailOffsetX.value) || 0,
+      offsetY: Number(els.thumbnailOffsetY.value) || 0
+    };
+    els.thumbnailPreview.classList.add('is-dragging');
+    els.thumbnailPreview.setPointerCapture?.(event.pointerId);
+    event.preventDefault();
+  }
+
+  function moveThumbnailDrag(event) {
+    if (!thumbnailDrag || thumbnailDrag.pointerId !== event.pointerId || !els.thumbnailPreview) return;
+    const rect = els.thumbnailPreview.getBoundingClientRect();
+    const deltaX = ((event.clientX - thumbnailDrag.startX) / rect.width) * 100;
+    const deltaY = ((event.clientY - thumbnailDrag.startY) / rect.height) * 100;
+    els.thumbnailOffsetX.value = String(Math.round(clamp(thumbnailDrag.offsetX + deltaX, -50, 50)));
+    els.thumbnailOffsetY.value = String(Math.round(clamp(thumbnailDrag.offsetY + deltaY, -50, 50)));
+    updateThumbnailFromSettings();
+  }
+
+  function endThumbnailDrag(event) {
+    if (!thumbnailDrag || thumbnailDrag.pointerId !== event.pointerId) return;
+    els.thumbnailPreview?.classList.remove('is-dragging');
+    els.thumbnailPreview?.releasePointerCapture?.(event.pointerId);
+    thumbnailDrag = null;
+  }
+
+  function handleThumbnailWheel(event) {
+    if (!state.module?.image?.src) return;
+    event.preventDefault();
+    const direction = event.deltaY > 0 ? -6 : 6;
+    const nextZoom = clamp((Number(els.thumbnailZoom.value) || 100) + direction, 40, 300);
+    els.thumbnailZoom.value = String(Math.round(nextZoom));
     updateThumbnailFromSettings();
   }
 
@@ -1199,6 +1252,12 @@
     [els.thumbnailZoom, els.thumbnailOffsetX, els.thumbnailOffsetY].forEach(input => input.addEventListener('input', updateThumbnailFromSettings));
     els.thumbnailFit.addEventListener('change', updateThumbnailFromSettings);
     els.resetThumbnail.addEventListener('click', resetThumbnailFraming);
+    els.thumbnailPreview?.addEventListener('pointerdown', startThumbnailDrag);
+    els.thumbnailPreview?.addEventListener('pointermove', moveThumbnailDrag);
+    els.thumbnailPreview?.addEventListener('pointerup', endThumbnailDrag);
+    els.thumbnailPreview?.addEventListener('pointercancel', endThumbnailDrag);
+    els.thumbnailPreview?.addEventListener('wheel', handleThumbnailWheel, { passive: false });
+    els.thumbnailPreview?.addEventListener('dblclick', resetThumbnailFraming);
 
     els.pluginImageInput.addEventListener('change', async event => {
       const file = event.target.files?.[0];

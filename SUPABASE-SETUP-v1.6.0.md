@@ -110,3 +110,7 @@ Use a test module where possible.
 - Admin mutations go through scoped RPC functions that check `auth.uid()` against `studio_admins`.
 - Storage writes are protected by RLS and the same admin check.
 - Public visitors receive only published module content and unpublish tombstones through `get_cloud_catalog_state()`; private drafts are never returned to guests.
+
+
+## v1.6.0.1 note
+The packaged `supabase-schema-v1.6.0.sql` includes the Cloud Studio `plugin_id` ambiguity fix. Existing v1.6.0 databases can instead run `plugin-match-v1.6.0.1-cloud-studio-plugin-id-hotfix.sql` once.

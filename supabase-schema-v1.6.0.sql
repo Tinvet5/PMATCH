@@ -281,7 +281,7 @@ begin
     now(),
     now()
   )
-  on conflict (plugin_id)
+  on conflict on constraint plugin_modules_pkey
   do update set
     draft_content = excluded.draft_content,
     updated_by = current_user_id,
@@ -374,7 +374,7 @@ begin
     true,
     now()
   )
-  on conflict (plugin_id)
+  on conflict on constraint monthly_vote_candidates_pkey
   do update set
     name = excluded.name,
     developer = excluded.developer,
