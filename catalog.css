@@ -1356,3 +1356,74 @@ body.quick-preview-open { overflow: hidden; }
   .plugin-catalog-card-refined .plugin-card-compare,
   .plugin-catalog-card-refined .plugin-card-primary-link { min-height: 28px; padding: 0 8px; font-size: 6px; }
 }
+
+
+/* ============================================================
+   v1.7.0.2 — BRAND THUMBNAILS + SAFE FRAME
+   ============================================================ */
+.catalog-visual-card.is-brand {
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  border-color: #24272a;
+  background: #090b0d;
+  overflow: hidden;
+  box-shadow: 0 14px 30px rgba(0,0,0,.18);
+}
+.catalog-visual-card.is-brand::after {
+  display: none;
+}
+.catalog-visual-card.is-brand .catalog-visual-image-shell {
+  inset: 3px;
+  padding: 0;
+  border: 0;
+  border-radius: 13px;
+  background: #090b0d;
+  overflow: hidden;
+}
+.catalog-visual-card.is-brand .catalog-visual-image-shell > img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  object-fit: contain !important;
+  object-position: 50% 50% !important;
+  transform: none !important;
+  filter: none !important;
+  background: #090b0d;
+  transition: opacity .2s ease, filter .2s ease !important;
+}
+.catalog-visual-card.is-brand:hover .catalog-visual-image-shell > img {
+  transform: none !important;
+  filter: brightness(1.06) !important;
+}
+.catalog-visual-card.is-brand .catalog-visual-title {
+  display: none;
+}
+.catalog-visual-card.is-brand .catalog-visual-meta {
+  top: 12px;
+  right: 12px;
+  bottom: auto;
+  min-width: 30px;
+  height: 24px;
+  border-color: rgba(255,255,255,.16);
+  background: rgba(8,10,12,.78);
+  backdrop-filter: blur(10px);
+  color: #f2f2f0;
+}
+.catalog-visual-card.is-brand:focus-visible {
+  outline: 2px solid #efefeb;
+  outline-offset: 3px;
+}
+@media (max-width: 620px) {
+  .catalog-visual-card.is-brand {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+  }
+  .catalog-visual-card.is-brand .catalog-visual-image-shell {
+    inset: 2px;
+    border-radius: 12px;
+  }
+}

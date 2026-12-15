@@ -1,0 +1,10 @@
+PLUGIN MATCH v1.7.0.2 — Brand Thumbnails + Safe Frame
+
+1. Extract this ZIP.
+2. Copy everything inside directly to the ROOT of the existing GitHub repository.
+3. Allow the assets/brands/cards folder to be created/merged.
+4. Replace catalog.js, catalog.css and plugins.html when prompted.
+5. Commit/push normally.
+6. After GitHub Pages deploys, refresh the catalogue with Ctrl+F5.
+
+No Supabase SQL or database changes are required.

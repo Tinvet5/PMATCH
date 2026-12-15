@@ -14,12 +14,31 @@
   let quickPreviewTrigger = null;
   let communityRatings = new Map();
 
-  const BRAND_LOGOS = {
-    'Arturia': 'assets/brands/arturia.png',
-    'Baby Audio': 'assets/brands/baby-audio.jpg',
-    'FabFilter': 'assets/brands/fabfilter.png',
-    'Acustica audio': 'assets/brands/acustica-audio.jpg'
+  const BRAND_THUMBNAILS = {
+    'arturia': 'assets/brands/cards/arturia.webp',
+    'baby audio': 'assets/brands/cards/baby-audio.webp',
+    'fabfilter': 'assets/brands/cards/fabfilter.webp',
+    'acustica audio': 'assets/brands/cards/acustica-audio.webp',
+    'audio damage': 'assets/brands/cards/audio-damage.webp',
+    'avid': 'assets/brands/cards/avid.webp',
+    'izotope': 'assets/brands/cards/izotope.webp',
+    'kilohearts': 'assets/brands/cards/kilohearts.webp',
+    'valhalla': 'assets/brands/cards/valhalla.webp',
+    'valhalla dsp': 'assets/brands/cards/valhalla.webp'
   };
+
+  function developerBrandKey(value) {
+    return String(value || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, ' ')
+      .trim();
+  }
+
+  function developerBrandThumbnail(developer) {
+    return BRAND_THUMBNAILS[developerBrandKey(developer)] || '';
+  }
 
   const state = {
     q: '',
@@ -200,13 +219,14 @@
     if (state.browserMode === 'developer') {
       return Catalog.uniqueValues(modules, 'developer').map(developer => {
         const sample = modules.find(module => module.developer === developer) || {};
+        const brandThumbnail = developerBrandThumbnail(developer);
         return {
           kind: 'developer',
           key: developer,
           label: developer,
-          image: BRAND_LOGOS[developer] || moduleImage(sample),
+          image: brandThumbnail || moduleImage(sample),
           count: modules.filter(module => module.developer === developer).length,
-          brandLogo: Boolean(BRAND_LOGOS[developer])
+          brandLogo: Boolean(brandThumbnail)
         };
       });
     }
