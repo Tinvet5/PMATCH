@@ -1,0 +1,18 @@
+PLUGIN MATCH v1.7.0.3 — MOBILE NAVIGATION STABILITY
+
+INSTALL:
+1. Extract the REPO OVERLAY ZIP.
+2. Copy all files into the root of the existing PLUGIN MATCH GitHub repository.
+3. Allow matching files to overwrite.
+4. Commit/push normally.
+5. After GitHub Pages deploys, hard-refresh the site (Ctrl+F5) or reopen it on mobile.
+
+NO SUPABASE SQL REQUIRED.
+
+TEST ON MOBILE:
+- Open hamburger menu.
+- Tap X: drawer closes.
+- Open again and tap dark backdrop: drawer closes.
+- Open again and tap CATÁLOGO / NOTICIAS: link navigates normally.
+- On Home, DESTACADOS / FAMILIAS close the drawer and jump to the section.
+- Rotate device or resize to desktop: drawer is cleared automatically.
