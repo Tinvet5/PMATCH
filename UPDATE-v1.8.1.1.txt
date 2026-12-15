@@ -1,0 +1,9 @@
+PLUGIN MATCH v1.8.1.1
+
+1. Extract the repo overlay.
+2. Copy its contents into the root of the current v1.8.1 GitHub repository.
+3. Allow matching files to overwrite.
+4. Commit + push.
+5. Hard refresh the public module page (Ctrl+F5).
+
+No Supabase SQL is required.
