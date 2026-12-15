@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=1.7.0" />
   <link rel="stylesheet" href="account.css" />
-  <link rel="stylesheet" href="article-studio.css?v=1.7.0.1" />
+  <link rel="stylesheet" href="article-studio.css?v=1.7.1" />
 </head>
 <body class="article-studio-body">
   <div class="article-studio-gate" id="articleStudioGate">
@@ -51,8 +51,17 @@
 
         <section class="article-editor-section">
           <div class="article-section-heading article-block-heading"><span>03</span><div><strong>CUERPO DEL ARTÍCULO</strong><small>Construye el artículo con bloques editables y reordenables.</small></div></div>
-          <div class="article-block-toolbar"><button type="button" data-add-block="paragraph">+ PÁRRAFO</button><button type="button" data-add-block="heading">+ TÍTULO</button><button type="button" data-add-block="quote">+ CITA</button><button type="button" data-add-block="image">+ IMAGEN</button><button type="button" data-add-block="video">+ VIDEO</button></div>
+          <div class="article-block-toolbar"><button type="button" data-add-block="paragraph">+ PÁRRAFO</button><button type="button" data-add-block="heading">+ TÍTULO</button><button type="button" data-add-block="quote">+ CITA</button><button type="button" data-add-block="image">+ IMAGEN</button><button type="button" data-add-block="video">+ VIDEO</button><button type="button" data-add-block="plugin">+ PLUGIN</button></div>
           <div class="article-block-list" id="articleBlockList"></div>
+        </section>
+
+        <section class="article-editor-section">
+          <div class="article-section-heading"><span>04</span><div><strong>PLUGINS RELACIONADOS</strong><small>Asocia plugins al artículo. Aparecerán al final de la publicación y el artículo aparecerá automáticamente dentro de esos módulos.</small></div><span class="related-plugin-count" id="relatedPluginCount">0 PLUGINS</span></div>
+          <div class="related-plugin-selector">
+            <input id="relatedPluginSearch" type="search" autocomplete="off" placeholder="Buscar por plugin, desarrollador, tipo…">
+            <div class="article-plugin-search-results related-plugin-search-results" id="relatedPluginResults" hidden></div>
+          </div>
+          <div class="related-plugin-editor-list" id="relatedPluginList"></div>
         </section>
       </div>
     </section>
@@ -61,6 +70,9 @@
   <div class="article-history-modal" id="articleHistoryModal" hidden><button class="article-history-backdrop" type="button" data-history-close></button><section class="article-history-dialog"><header><div><span>ARTICLE STUDIO</span><h2>HISTORIAL</h2></div><button type="button" data-history-close>×</button></header><div id="articleHistoryList"></div></section></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="auth-config.js"></script><script src="auth.js"></script><script src="article-studio.js?v=1.7.0.1"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="auth-config.js"></script><script src="auth.js"></script>
+  <script src="module-defaults.js"></script><script src="catalogo-inicial.js"></script><script src="excel-importer.js"></script><script src="studio-storage.js"></script><script src="public-catalog.js?v=1.7.1"></script>
+  <script src="article-studio.js?v=1.7.1"></script>
 </body>
 </html>

@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="styles.css?v=1.7.0.3" />
   <link rel="stylesheet" href="account.css" />
   <link rel="stylesheet" href="community.css" />
-  <link rel="stylesheet" href="article.css?v=1.7.0" />
+  <link rel="stylesheet" href="article.css?v=1.7.1" />
 </head>
 <body data-page="article">
   <header class="site-header compact-header">
@@ -40,14 +40,28 @@
       </header>
       <div class="article-hero section-shell" id="articleHero" hidden><img id="articleHeroImage" alt=""></div>
       <div class="article-body section-shell" id="articleBody"></div>
+      <section class="article-related-plugins section-shell" id="articleRelatedPlugins" hidden aria-labelledby="articleRelatedPluginsTitle">
+        <div class="article-related-heading"><div><span>PLUGIN MATCH · DISCOVERY</span><h2 id="articleRelatedPluginsTitle">PLUGINS RELACIONADOS</h2></div><a id="articleComparePlugins" href="compare.html" hidden>COMPARAR PLUGINS →</a></div>
+        <p class="article-related-intro">Herramientas seleccionadas por el equipo editorial para ampliar este artículo.</p>
+        <div class="article-related-plugin-grid" id="articleRelatedPluginsGrid"></div>
+      </section>
       <section class="article-community section-shell" id="articleCommunity"></section>
     </article>
     <section class="article-error section-shell" id="articleError" hidden><strong>ARTÍCULO NO DISPONIBLE</strong><p>La publicación no existe, fue retirada o todavía no está publicada.</p><a href="noticias.html">VOLVER A NOTICIAS →</a></section>
   </main>
 
+  <div class="article-quick-preview" id="articleQuickPreview" hidden>
+    <button class="article-quick-preview-backdrop" type="button" data-article-preview-close aria-label="Cerrar vista rápida"></button>
+    <section class="article-quick-preview-dialog" role="dialog" aria-modal="true" aria-label="Vista rápida del plugin">
+      <header><span>PLUGIN MATCH · VISTA RÁPIDA</span><button type="button" data-article-preview-close aria-label="Cerrar">×</button></header>
+      <div id="articleQuickPreviewContent"></div>
+    </section>
+  </div>
   <a class="dev-studio-launch" data-studio-admin-link href="article-studio.html" hidden>ARTICLE STUDIO</a>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="module-defaults.js"></script><script src="catalogo-inicial.js"></script><script src="excel-importer.js"></script><script src="studio-storage.js"></script>
+  <script src="local-activity.js"></script><script src="compare-state.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="auth-config.js"></script><script src="auth.js"></script><script src="studio-admin-link.js?v=1.7.0"></script><script src="ui.js?v=1.7.0.3"></script><script src="article.js?v=1.7.0"></script><script src="article-community.js?v=1.7.0"></script>
+  <script src="auth-config.js"></script><script src="auth.js"></script><script src="public-catalog.js?v=1.7.1"></script><script src="community-ratings.js"></script><script src="studio-admin-link.js?v=1.7.0"></script><script src="ui.js?v=1.7.0.3"></script><script src="article.js?v=1.7.1"></script><script src="article-community.js?v=1.7.0"></script>
 </body>
 </html>

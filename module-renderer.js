@@ -1,6 +1,7 @@
 
 (() => {
   const Catalog = window.PluginMatchPublicCatalog;
+  const Auth = window.PluginMatchAuth;
   const Activity = window.PluginMatchLocalActivity;
   const Compare = window.PluginMatchCompare;
   const Icons = window.PluginMatchIcons;
@@ -416,6 +417,52 @@
     }).join('');
   }
 
+  function articleDate(value) {
+    try {
+      return new Intl.DateTimeFormat('es-CL', { day: '2-digit', month: 'short', year: 'numeric' }).format(new Date(value));
+    } catch (error) {
+      return '';
+    }
+  }
+
+  async function renderRelatedArticles() {
+    const section = $('#relatedArticlesSection');
+    const grid = $('#relatedArticlesGrid');
+    if (!section || !grid || !module?.id || !Auth?.client) return;
+
+    try {
+      const { data, error: rpcError } = await Auth.client.rpc('get_published_articles_for_plugin', {
+        target_plugin_id: String(module.id)
+      });
+      if (rpcError) throw rpcError;
+      const rows = (Array.isArray(data) ? data : []).slice(0, 6);
+      section.hidden = rows.length === 0;
+      if (!rows.length) {
+        grid.innerHTML = '';
+        return;
+      }
+
+      grid.innerHTML = rows.map(row => {
+        const content = row.content || {};
+        const relationLabel = row.relationship_type === 'inline' ? 'MENCIONADO EN EL ARTÍCULO' : 'PLUGIN RELACIONADO';
+        const hero = String(content.heroImage || '').trim();
+        return `<a class="related-article-card" href="article.html?slug=${encodeURIComponent(row.slug)}">
+          <div class="related-article-visual${hero ? '' : ' has-no-image'}">${hero ? `<img src="${escapeHTML(hero)}" alt="" loading="lazy">` : '<span>PLUGIN MATCH<br>EDITORIAL</span>'}</div>
+          <div class="related-article-copy">
+            <div class="related-article-meta"><span>${escapeHTML(String(content.category || 'EDITORIAL').toUpperCase())}</span><span>${escapeHTML(articleDate(row.published_at))}</span></div>
+            <h3>${escapeHTML(content.title || 'Artículo')}</h3>
+            <p>${escapeHTML(content.excerpt || content.subtitle || '')}</p>
+            <div class="related-article-footer"><span>${escapeHTML(relationLabel)}</span><strong>LEER ARTÍCULO →</strong></div>
+          </div>
+        </a>`;
+      }).join('');
+    } catch (error) {
+      console.warn('PLUGIN MATCH related articles:', error);
+      section.hidden = true;
+      grid.innerHTML = '';
+    }
+  }
+
   function imageBounds() {
     const stageRect = stage.getBoundingClientRect();
     const rect = image.getBoundingClientRect();
@@ -598,6 +645,7 @@
 
     renderSequenceNavigation();
     renderRelatedPlugins();
+    renderRelatedArticles();
     renderModuleVideos();
     root.hidden = false;
     requestAnimationFrame(() => {

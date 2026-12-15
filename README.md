@@ -32,3 +32,7 @@ Accounts, branded Auth email flow, Cloud Personal Library, comments, threaded re
 ## v1.7.0 — Noticias / Article Studio
 
 The editorial system is now cloud-published through Supabase. Run `supabase-schema-v1.7.0.sql` once, then use `article-studio.html` with an existing Studio Admin account. Public articles are available at `noticias.html`.
+
+## v1.7.1 — Plugin × Article Integration
+
+Article Studio can now insert live plugin blocks into article bodies and attach ordered related plugins. Published article relationships are indexed in Supabase so plugin modules automatically surface their related editorial articles. Article plugin cards reuse current catalogue metadata and support Quick Preview, Compare and direct module navigation. Run `supabase-schema-v1.7.1.sql` once after the v1.7.0 schema.

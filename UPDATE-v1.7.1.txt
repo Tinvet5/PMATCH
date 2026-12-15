@@ -1,0 +1,12 @@
+PLUGIN MATCH v1.7.1 — PLUGIN × ARTICLE INTEGRATION
+
+1. Run supabase-schema-v1.7.1.sql ONCE in Supabase SQL Editor.
+2. Extract the REPO-OVERLAY ZIP into the root of the existing GitHub repository.
+3. Allow matching files to overwrite.
+4. Commit + push.
+5. Hard refresh the site after GitHub Pages deploys.
+6. Test Article Studio → + PLUGIN → Plugins relacionados → PUBLICAR.
+7. Open the linked module and confirm ARTÍCULOS RELACIONADOS.
+
+Do not rerun older Supabase schemas.
+No new credentials are required.
