@@ -12,21 +12,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=1.7.0.3" />
+  <link rel="stylesheet" href="styles.css?v=1.8.0" />
   <link rel="stylesheet" href="account.css" />
   <link rel="stylesheet" href="community.css" />
-  <link rel="stylesheet" href="article.css?v=1.7.1" />
+  <link rel="stylesheet" href="article.css?v=1.8.0" />
 </head>
 <body data-page="article">
   <header class="site-header compact-header">
     <a class="site-brand" href="index.html"><span>PLUGIN MATCH</span><small>Audio learning platform</small></a>
     <nav class="main-nav" aria-label="Navegación principal">
-      <a href="plugins.html">CATÁLOGO</a><a class="is-current" href="noticias.html">NOTICIAS</a><a href="index.html#monthly">DESTACADOS</a><a href="index.html#categories">FAMILIAS</a>
+      <a href="plugins.html">CATÁLOGO</a><a class="is-current" href="noticias.html">NOTICIAS</a>
+      <a href="stacks.html">STACKS</a><a href="index.html#monthly">DESTACADOS</a><a href="index.html#categories">FAMILIAS</a>
     </nav>
     <button class="avatar-button" type="button" aria-label="Cuenta" data-account-placeholder><span class="avatar-head"></span><span class="avatar-body"></span></button>
     <button class="mobile-menu-button" id="mobileMenuButton" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileNavPanel"><span></span><span></span></button>
   </header>
-  <div class="mobile-nav-panel" id="mobileNavPanel" hidden><button class="mobile-nav-backdrop" type="button" data-mobile-nav-dismiss aria-label="Cerrar menú"></button><div class="mobile-nav-sheet"><div class="mobile-nav-top"><strong>PLUGIN MATCH</strong><button id="mobileNavClose" class="mobile-nav-close" type="button" aria-label="Cerrar menú">×</button></div><nav><a href="plugins.html">CATÁLOGO <span>→</span></a><a href="noticias.html">NOTICIAS <span>→</span></a><a href="index.html#monthly">DESTACADOS <span>→</span></a><a href="index.html#categories">FAMILIAS <span>→</span></a></nav><a class="mobile-studio-link" data-studio-admin-link href="studio.html" hidden>DEV STUDIO</a><a class="mobile-studio-link" data-studio-admin-link href="article-studio.html" hidden>ARTICLE STUDIO</a></div></div>
+  <div class="mobile-nav-panel" id="mobileNavPanel" hidden><button class="mobile-nav-backdrop" type="button" data-mobile-nav-dismiss aria-label="Cerrar menú"></button><div class="mobile-nav-sheet"><div class="mobile-nav-top"><strong>PLUGIN MATCH</strong><button id="mobileNavClose" class="mobile-nav-close" type="button" aria-label="Cerrar menú">×</button></div><nav><a href="plugins.html">CATÁLOGO <span>→</span></a><a href="noticias.html">NOTICIAS <span>→</span></a>
+        <a href="stacks.html">STACKS <span>→</span></a><a href="index.html#monthly">DESTACADOS <span>→</span></a><a href="index.html#categories">FAMILIAS <span>→</span></a></nav><a class="mobile-studio-link" data-studio-admin-link href="studio.html" hidden>DEV STUDIO</a><a class="mobile-studio-link" data-studio-admin-link href="article-studio.html" hidden>ARTICLE STUDIO</a></div></div>
 
   <main class="article-page" id="articlePage">
     <div class="article-loading" id="articleLoading">Cargando artículo…</div>
@@ -45,6 +47,11 @@
         <p class="article-related-intro">Herramientas seleccionadas por el equipo editorial para ampliar este artículo.</p>
         <div class="article-related-plugin-grid" id="articleRelatedPluginsGrid"></div>
       </section>
+      <section class="article-related-stacks section-shell" id="articleRelatedStacks" hidden aria-labelledby="articleRelatedStacksTitle">
+        <div class="article-related-heading"><div><span>PLUGIN MATCH · WORKFLOWS</span><h2 id="articleRelatedStacksTitle">STACKS RELACIONADOS</h2></div><a href="stacks.html">EXPLORAR STACKS →</a></div>
+        <p class="article-related-intro">Cadenas de señal asociadas a esta lectura por el equipo editorial.</p>
+        <div class="article-related-stack-grid" id="articleRelatedStacksGrid"></div>
+      </section>
       <section class="article-community section-shell" id="articleCommunity"></section>
     </article>
     <section class="article-error section-shell" id="articleError" hidden><strong>ARTÍCULO NO DISPONIBLE</strong><p>La publicación no existe, fue retirada o todavía no está publicada.</p><a href="noticias.html">VOLVER A NOTICIAS →</a></section>
@@ -62,6 +69,6 @@
   <script src="module-defaults.js"></script><script src="catalogo-inicial.js"></script><script src="excel-importer.js"></script><script src="studio-storage.js"></script>
   <script src="local-activity.js"></script><script src="compare-state.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="auth-config.js"></script><script src="auth.js"></script><script src="public-catalog.js?v=1.7.1"></script><script src="community-ratings.js"></script><script src="studio-admin-link.js?v=1.7.0"></script><script src="ui.js?v=1.7.0.3"></script><script src="article.js?v=1.7.1"></script><script src="article-community.js?v=1.7.0"></script>
+  <script src="auth-config.js"></script><script src="auth.js"></script><script src="public-catalog.js?v=1.7.1"></script><script src="community-ratings.js"></script><script src="studio-admin-link.js?v=1.7.0"></script><script src="ui.js?v=1.7.0.3"></script><script src="article.js?v=1.8.0"></script><script src="article-community.js?v=1.7.0"></script>
 </body>
 </html>

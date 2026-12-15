@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <script src="preview-stability.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Stack de producción en PLUGIN MATCH." />
+  <title>Stack · PLUGIN MATCH</title>
+  <link rel="icon" href="assets/brand/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500;1,600;1,700&family=Roboto+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=1.8.0" />
+  <link rel="stylesheet" href="account.css" />
+  <link rel="stylesheet" href="stacks.css?v=1.8.0" />
+</head>
+<body data-page="stack-detail">
+  <header class="site-header compact-header">
+    <a class="site-brand" href="index.html"><span>PLUGIN MATCH</span><small>Audio learning platform</small></a>
+    <nav class="main-nav" aria-label="Navegación principal"><a href="plugins.html">CATÁLOGO</a><a href="noticias.html">NOTICIAS</a><a class="is-current" href="stacks.html">STACKS</a><a href="index.html#monthly">DESTACADOS</a><a href="index.html#categories">FAMILIAS</a></nav>
+    <button class="avatar-button" type="button" aria-label="Cuenta" data-account-placeholder><span class="avatar-head"></span><span class="avatar-body"></span></button>
+    <button class="mobile-menu-button" id="mobileMenuButton" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileNavPanel"><span></span><span></span></button>
+  </header>
+  <div class="mobile-nav-panel" id="mobileNavPanel" hidden><button class="mobile-nav-backdrop" type="button" data-mobile-nav-dismiss aria-label="Cerrar menú"></button><div class="mobile-nav-sheet"><div class="mobile-nav-top"><strong>PLUGIN MATCH</strong><button id="mobileNavClose" class="mobile-nav-close" type="button" aria-label="Cerrar menú">×</button></div><nav><a href="plugins.html">CATÁLOGO <span>→</span></a><a href="noticias.html">NOTICIAS <span>→</span></a><a href="stacks.html">STACKS <span>→</span></a><a href="index.html#monthly">DESTACADOS <span>→</span></a><a href="index.html#categories">FAMILIAS <span>→</span></a></nav><a class="mobile-studio-link" data-studio-admin-link href="studio.html" hidden>DEV STUDIO</a><a class="mobile-studio-link" data-studio-admin-link href="article-studio.html" hidden>ARTICLE STUDIO</a></div></div>
+
+  <main class="stack-detail-page" id="stackPage" hidden>
+    <section class="stack-detail-hero section-shell">
+      <a class="stack-back" href="stacks.html">← VOLVER A STACKS</a>
+      <div class="stack-detail-meta"><span id="stackBadge">COMMUNITY STACK</span><span id="stackCategory">MIXING</span><span id="stackCount">0 PLUGINS</span></div>
+      <h1 id="stackTitle">STACK</h1>
+      <p class="stack-detail-description" id="stackDescription"></p>
+      <div class="stack-author-line"><span>CREADO POR</span><strong id="stackAuthor">PLUGIN MATCH MEMBER</strong><small id="stackPublished"></small></div>
+      <div class="stack-detail-actions">
+        <button id="saveStackBtn" type="button">♡ GUARDAR STACK</button>
+        <button id="forkStackBtn" type="button">CREAR MI VERSIÓN</button>
+        <button id="shareStackBtn" type="button">COMPARTIR ↗</button>
+        <a id="editStackBtn" href="#" hidden>EDITAR STACK</a>
+      </div>
+      <div class="stack-fork-origin" id="stackForkOrigin" hidden>BASADO EN UN STACK EXISTENTE</div>
+    </section>
+
+    <section class="stack-chain-shell section-shell">
+      <div class="stack-chain-heading"><div><span class="stack-kicker">SIGNAL FLOW</span><h2>CADENA</h2></div><p>El orden representa el flujo de señal de arriba hacia abajo.</p></div>
+      <div class="stack-chain" id="stackChain"></div>
+    </section>
+  </main>
+
+  <section class="stack-error section-shell" id="stackError" hidden><strong>STACK NO DISPONIBLE</strong><p>La cadena no existe, fue retirada o todavía no está publicada.</p><a href="stacks.html">VOLVER A STACKS →</a></section>
+
+  <div class="stack-preview-modal" id="stackPreviewModal" hidden><button class="stack-preview-backdrop" type="button" data-stack-preview-close></button><section class="stack-preview-dialog"><button class="stack-preview-close" type="button" data-stack-preview-close>×</button><div id="stackPreviewContent"></div></section></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="module-defaults.js"></script><script src="catalogo-inicial.js"></script><script src="excel-importer.js"></script><script src="studio-storage.js"></script><script src="public-catalog.js?v=1.7.1"></script>
+  <script src="compare-state.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="auth-config.js"></script><script src="auth.js"></script><script src="studio-admin-link.js?v=1.7.0"></script><script src="ui.js?v=1.7.0.3"></script>
+  <script src="stack.js?v=1.8.0"></script>
+</body>
+</html>

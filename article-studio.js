@@ -8,6 +8,7 @@
     admin: false,
     articles: [],
     modules: [],
+    stacks: [],
     current: null,
     busy: false,
     search: ''
@@ -35,6 +36,10 @@
     relatedResults: $('#relatedPluginResults'),
     relatedList: $('#relatedPluginList'),
     relatedCount: $('#relatedPluginCount'),
+    relatedStackSearch: $('#relatedStackSearch'),
+    relatedStackResults: $('#relatedStackResults'),
+    relatedStackList: $('#relatedStackList'),
+    relatedStackCount: $('#relatedStackCount'),
     status: $('#articleStatusLabel'),
     meta: $('#articleStatusMeta'),
     save: $('#saveArticleBtn'),
@@ -96,7 +101,8 @@
       tags: [],
       heroImage: '',
       blocks: [{ type: 'paragraph', text: '' }],
-      relatedPlugins: []
+      relatedPlugins: [],
+      relatedStacks: []
     };
   }
 
@@ -108,7 +114,8 @@
       ...source,
       tags: Array.isArray(source.tags) ? source.tags : [],
       blocks: Array.isArray(source.blocks) && source.blocks.length ? source.blocks : base.blocks,
-      relatedPlugins: Array.isArray(source.relatedPlugins) ? source.relatedPlugins.map(String).filter(Boolean) : []
+      relatedPlugins: Array.isArray(source.relatedPlugins) ? source.relatedPlugins.map(String).filter(Boolean) : [],
+      relatedStacks: Array.isArray(source.relatedStacks) ? source.relatedStacks.map(String).filter(Boolean) : []
     };
   }
 
@@ -176,6 +183,17 @@
     }
   }
 
+  async function loadStacks() {
+    try {
+      const { data, error } = await Auth.client.rpc('get_published_stacks');
+      if (error) throw error;
+      state.stacks = Array.isArray(data) ? data : [];
+    } catch (error) {
+      console.warn('Article Studio stack catalogue:', error);
+      state.stacks = [];
+    }
+  }
+
   async function checkAccess() {
     setGate('loading');
     await waitForAuth();
@@ -196,7 +214,7 @@
       }
       state.admin = true;
       setGate('open');
-      await loadModules();
+      await Promise.all([loadModules(), loadStacks()]);
       await loadArticles();
     } catch (error) {
       console.error(error);
@@ -306,6 +324,7 @@
     renderHero(content.heroImage || '');
     renderBlocks(content.blocks);
     renderRelatedPlugins(content.relatedPlugins);
+    renderRelatedStacks(content.relatedStacks);
   }
 
   function readContent() {
@@ -318,7 +337,8 @@
       tags: els.tags.value.split(',').map(value => value.trim()).filter(Boolean),
       heroImage: state.current?.draft_content?.heroImage || '',
       blocks: readBlocks(),
-      relatedPlugins: readRelatedPlugins()
+      relatedPlugins: readRelatedPlugins(),
+      relatedStacks: readRelatedStacks()
     };
   }
 
@@ -468,6 +488,9 @@
     if (!event.target.closest('.related-plugin-selector')) {
       if (els.relatedResults) els.relatedResults.hidden = true;
     }
+    if (!event.target.closest('.related-stack-selector')) {
+      if (els.relatedStackResults) els.relatedStackResults.hidden = true;
+    }
   });
 
   function moveBlock(index, direction) {
@@ -550,6 +573,42 @@
       els.relatedSearch.value = '';
       els.relatedResults.hidden = true;
     }));
+  }
+
+  function readRelatedStacks() {
+    return $$('[data-related-stack-id]', els.relatedStackList).map(item => item.dataset.relatedStackId).filter(Boolean);
+  }
+
+  function renderRelatedStacks(ids = []) {
+    const uniqueIds = [...new Set((ids || []).map(String).filter(Boolean))];
+    if (state.current?.draft_content) state.current.draft_content.relatedStacks = uniqueIds;
+    if (els.relatedStackCount) els.relatedStackCount.textContent = `${uniqueIds.length} ${uniqueIds.length === 1 ? 'STACK' : 'STACKS'}`;
+    if (!els.relatedStackList) return;
+    if (!uniqueIds.length) {
+      els.relatedStackList.innerHTML = '<div class="related-plugin-editor-empty">Todavía no hay Stacks relacionados. Usa el buscador para añadir cadenas publicadas.</div>';
+      return;
+    }
+    els.relatedStackList.innerHTML = uniqueIds.map((id,index) => {
+      const stack = state.stacks.find(item => String(item.stack_id) === String(id));
+      return `<div class="related-plugin-editor-item" data-related-stack-id="${escapeHTML(id)}"><div><span>${stack?.is_editorial ? 'PLUGIN MATCH OFFICIAL' : 'STACK'}</span><strong>${escapeHTML(stack?.title || id)}</strong><small>${escapeHTML(stack ? `${stack.category || 'MIXING'} · ${Number(stack.item_count || 0)} plugins` : id)}</small></div><div class="related-plugin-editor-actions"><button type="button" data-stack-up="${index}" aria-label="Subir">↑</button><button type="button" data-stack-down="${index}" aria-label="Bajar">↓</button><button type="button" data-stack-remove="${index}" aria-label="Quitar">×</button></div></div>`;
+    }).join('');
+    $$('[data-stack-up]',els.relatedStackList).forEach(button=>button.addEventListener('click',()=>moveRelatedStack(Number(button.dataset.stackUp),-1)));
+    $$('[data-stack-down]',els.relatedStackList).forEach(button=>button.addEventListener('click',()=>moveRelatedStack(Number(button.dataset.stackDown),1)));
+    $$('[data-stack-remove]',els.relatedStackList).forEach(button=>button.addEventListener('click',()=>{ const idsNow=readRelatedStacks(); idsNow.splice(Number(button.dataset.stackRemove),1); renderRelatedStacks(idsNow); }));
+  }
+
+  function moveRelatedStack(index,direction) {
+    const ids=readRelatedStacks(); const target=index+direction; if(target<0||target>=ids.length)return; [ids[index],ids[target]]=[ids[target],ids[index]]; renderRelatedStacks(ids);
+  }
+
+  function renderRelatedStackSearch(query) {
+    if (!els.relatedStackResults) return;
+    if (!state.current) { els.relatedStackResults.innerHTML='<div class="article-plugin-search-empty">Selecciona o crea un artículo primero.</div>'; els.relatedStackResults.hidden=false; return; }
+    const excluded=new Set(readRelatedStacks()); const q=String(query||'').trim().toLowerCase();
+    const matches=state.stacks.filter(stack=>!excluded.has(String(stack.stack_id))).filter(stack=>!q||`${stack.title||''} ${stack.category||''} ${stack.owner_name||''}`.toLowerCase().includes(q)).slice(0,8);
+    els.relatedStackResults.innerHTML=matches.length?matches.map(stack=>`<button type="button" data-related-stack-result="${escapeHTML(stack.stack_id)}"><span>${stack.is_editorial?'PLUGIN MATCH OFFICIAL':'COMMUNITY STACK'}</span><strong>${escapeHTML(stack.title||'Stack')}</strong><small>${escapeHTML(`${stack.category||'MIXING'} · ${Number(stack.item_count||0)} plugins`)}</small></button>`).join(''):'<div class="article-plugin-search-empty">Sin coincidencias.</div>';
+    els.relatedStackResults.hidden=false;
+    $$('[data-related-stack-result]',els.relatedStackResults).forEach(button=>button.addEventListener('click',()=>{ const ids=readRelatedStacks(); ids.push(button.dataset.relatedStackResult); renderRelatedStacks(ids); els.relatedStackSearch.value=''; els.relatedStackResults.hidden=true; }));
   }
 
   function readFile(file) {
@@ -718,6 +777,8 @@
   $$('[data-add-block]').forEach(button => button.addEventListener('click', () => addBlock(button.dataset.addBlock)));
   els.relatedSearch?.addEventListener('focus', () => renderRelatedSearch(els.relatedSearch.value));
   els.relatedSearch?.addEventListener('input', () => renderRelatedSearch(els.relatedSearch.value));
+  els.relatedStackSearch?.addEventListener('focus', () => renderRelatedStackSearch(els.relatedStackSearch.value));
+  els.relatedStackSearch?.addEventListener('input', () => renderRelatedStackSearch(els.relatedStackSearch.value));
   els.save.addEventListener('click', () => saveDraft());
   els.publish.addEventListener('click', publish);
   els.unpublish.addEventListener('click', unpublish);

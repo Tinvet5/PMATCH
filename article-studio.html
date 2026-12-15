@@ -8,9 +8,9 @@
   <link rel="icon" href="assets/brand/favicon.ico" sizes="any">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=1.7.0" />
+  <link rel="stylesheet" href="styles.css?v=1.8.0" />
   <link rel="stylesheet" href="account.css" />
-  <link rel="stylesheet" href="article-studio.css?v=1.7.1" />
+  <link rel="stylesheet" href="article-studio.css?v=1.8.0" />
 </head>
 <body class="article-studio-body">
   <div class="article-studio-gate" id="articleStudioGate">
@@ -19,7 +19,7 @@
 
   <header class="article-studio-header">
     <div><a href="index.html">PLUGIN MATCH</a><span>ARTICLE STUDIO</span></div>
-    <nav><a href="noticias.html" target="_blank">VER NOTICIAS ↗</a><a href="studio.html">PLUGIN STUDIO</a><button class="avatar-button" type="button" aria-label="Cuenta" data-account-placeholder><span class="avatar-head"></span><span class="avatar-body"></span></button></nav>
+    <nav><a href="noticias.html" target="_blank">VER NOTICIAS ↗</a><a href="stack-builder.html">STACK BUILDER</a><a href="studio.html">PLUGIN STUDIO</a><button class="avatar-button" type="button" aria-label="Cuenta" data-account-placeholder><span class="avatar-head"></span><span class="avatar-body"></span></button></nav>
   </header>
 
   <main class="article-studio-layout">
@@ -63,6 +63,15 @@
           </div>
           <div class="related-plugin-editor-list" id="relatedPluginList"></div>
         </section>
+
+        <section class="article-editor-section">
+          <div class="article-section-heading"><span>05</span><div><strong>STACKS RELACIONADOS</strong><small>Vincula cadenas publicadas a esta lectura. Solo los Stacks publicados aparecerán en el artículo.</small></div><span class="related-plugin-count" id="relatedStackCount">0 STACKS</span></div>
+          <div class="related-plugin-selector related-stack-selector">
+            <input id="relatedStackSearch" type="search" autocomplete="off" placeholder="Buscar Stack por título, categoría o autor…">
+            <div class="article-plugin-search-results related-plugin-search-results" id="relatedStackResults" hidden></div>
+          </div>
+          <div class="related-plugin-editor-list" id="relatedStackList"></div>
+        </section>
       </div>
     </section>
   </main>
@@ -73,6 +82,6 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="auth-config.js"></script><script src="auth.js"></script>
   <script src="module-defaults.js"></script><script src="catalogo-inicial.js"></script><script src="excel-importer.js"></script><script src="studio-storage.js"></script><script src="public-catalog.js?v=1.7.1"></script>
-  <script src="article-studio.js?v=1.7.1"></script>
+  <script src="article-studio.js?v=1.8.0"></script>
 </body>
 </html>

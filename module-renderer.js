@@ -463,6 +463,36 @@
     }
   }
 
+
+  async function renderRelatedStacks() {
+    const section = $('#relatedStacksSection');
+    const grid = $('#relatedStacksGrid');
+    if (!section || !grid || !module?.id || !Auth?.client) return;
+    try {
+      const { data, error: rpcError } = await Auth.client.rpc('get_published_stacks_for_plugin', {
+        target_plugin_id: String(module.id)
+      });
+      if (rpcError) throw rpcError;
+      const rows = (Array.isArray(data) ? data : []).slice(0, 6);
+      section.hidden = rows.length === 0;
+      if (!rows.length) { grid.innerHTML = ''; return; }
+      grid.innerHTML = rows.map(row => {
+        const official = row.is_editorial === true;
+        const position = Number(row.plugin_position || 0) + 1;
+        return `<a class="module-stack-card" href="stack.html?slug=${encodeURIComponent(row.slug)}">
+          <div class="module-stack-card-top"><strong>${official ? 'PLUGIN MATCH OFFICIAL' : 'COMMUNITY STACK'}</strong><span>${escapeHTML(row.category || 'MIXING')}</span></div>
+          <h3>${escapeHTML(row.title || 'Stack')}</h3>
+          <p>${escapeHTML(row.plugin_note || row.description || 'Este plugin forma parte de la cadena de señal.')}</p>
+          <div class="module-stack-card-footer"><span>${escapeHTML(row.owner_name || 'PLUGIN MATCH MEMBER')} · ${Number(row.item_count || 0)} PLUGINS</span><span class="module-stack-position">${String(position).padStart(2,'0')}</span><strong>VER STACK →</strong></div>
+        </a>`;
+      }).join('');
+    } catch (error) {
+      console.warn('PLUGIN MATCH related stacks:', error);
+      section.hidden = true;
+      grid.innerHTML = '';
+    }
+  }
+
   function imageBounds() {
     const stageRect = stage.getBoundingClientRect();
     const rect = image.getBoundingClientRect();
@@ -646,6 +676,7 @@
     renderSequenceNavigation();
     renderRelatedPlugins();
     renderRelatedArticles();
+    renderRelatedStacks();
     renderModuleVideos();
     root.hidden = false;
     requestAnimationFrame(() => {

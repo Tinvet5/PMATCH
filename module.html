@@ -12,8 +12,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,600;1,700&family=Roboto+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=1.7.0.3" />
-  <link rel="stylesheet" href="module.css?v=1.7.1" />
+  <link rel="stylesheet" href="styles.css?v=1.8.0" />
+  <link rel="stylesheet" href="module.css?v=1.8.0" />
   <link rel="stylesheet" href="account.css" />
   <link rel="stylesheet" href="community.css" />
   <link rel="stylesheet" href="monthly-voting.css" />
@@ -25,6 +25,7 @@
     <nav class="main-nav" aria-label="Navegación principal">
       <a href="plugins.html">CATÁLOGO</a>
       <a href="noticias.html">NOTICIAS</a>
+      <a href="stacks.html">STACKS</a>
       <a href="index.html#monthly">DESTACADOS</a>
       <a href="index.html#categories">FAMILIAS</a>
     </nav>
@@ -46,6 +47,7 @@
       <nav aria-label="Navegación móvil">
         <a href="plugins.html">CATÁLOGO <span>→</span></a>
         <a href="noticias.html">NOTICIAS <span>→</span></a>
+        <a href="stacks.html">STACKS <span>→</span></a>
         <a href="index.html#monthly">DESTACADOS <span>→</span></a>
         <a href="index.html#categories">FAMILIAS <span>→</span></a>
       </nav>
@@ -165,6 +167,17 @@
       <div class="related-articles-grid" id="relatedArticlesGrid"></div>
     </section>
 
+    <section class="section-shell related-stacks-section" id="relatedStacksSection" hidden aria-labelledby="relatedStacksTitle">
+      <div class="content-section-heading related-stacks-heading">
+        <div>
+          <span class="section-kicker">WORKFLOWS</span>
+          <h2 id="relatedStacksTitle">USADO EN STACKS</h2>
+        </div>
+        <p>Cadenas de señal publicadas que utilizan este plugin en una etapa real del flujo.</p>
+      </div>
+      <div class="related-stacks-grid" id="relatedStacksGrid"></div>
+    </section>
+
     <section class="section-shell module-video-section" id="moduleVideoSection" hidden aria-labelledby="moduleVideoTitle">
       <div class="content-section-heading">
         <div>
@@ -280,7 +293,7 @@
   <script src="smart-search.js"></script>
   <script src="ui.js?v=1.7.0.3"></script>
   <script src="pm-icons.js"></script>
-  <script src="module-renderer.js?v=1.7.1"></script>
+  <script src="module-renderer.js?v=1.8.0"></script>
   <script src="monthly-voting.js"></script>
   <script src="community-ratings.js"></script>
   <script src="community.js"></script>

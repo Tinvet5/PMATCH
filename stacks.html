@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <script src="preview-stability.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Stacks y cadenas de señal de la comunidad PLUGIN MATCH." />
+  <title>Stacks · PLUGIN MATCH</title>
+  <link rel="icon" href="assets/brand/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/brand/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/brand/favicon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500;1,600;1,700&family=Roboto+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=1.8.0" />
+  <link rel="stylesheet" href="account.css" />
+  <link rel="stylesheet" href="stacks.css?v=1.8.0" />
+</head>
+<body data-page="stacks">
+  <header class="site-header compact-header">
+    <a class="site-brand" href="index.html"><span>PLUGIN MATCH</span><small>Audio learning platform</small></a>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a href="plugins.html">CATÁLOGO</a>
+      <a href="noticias.html">NOTICIAS</a>
+      <a class="is-current" href="stacks.html">STACKS</a>
+      <a href="index.html#monthly">DESTACADOS</a>
+      <a href="index.html#categories">FAMILIAS</a>
+    </nav>
+    <label class="search-shell header-search" aria-label="Buscar stacks"><span class="search-icon" aria-hidden="true"></span><input id="stackHeaderSearch" type="search" placeholder="BUSCAR STACK" autocomplete="off" /></label>
+    <button class="avatar-button" type="button" aria-label="Cuenta" data-account-placeholder><span class="avatar-head"></span><span class="avatar-body"></span></button>
+    <button class="mobile-menu-button" id="mobileMenuButton" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileNavPanel"><span></span><span></span></button>
+  </header>
+
+  <div class="mobile-nav-panel" id="mobileNavPanel" hidden>
+    <button class="mobile-nav-backdrop" type="button" data-mobile-nav-dismiss aria-label="Cerrar menú"></button>
+    <div class="mobile-nav-sheet">
+      <div class="mobile-nav-top"><strong>PLUGIN MATCH</strong><button id="mobileNavClose" class="mobile-nav-close" type="button" aria-label="Cerrar menú">×</button></div>
+      <nav aria-label="Navegación móvil">
+        <a href="plugins.html">CATÁLOGO <span>→</span></a>
+        <a href="noticias.html">NOTICIAS <span>→</span></a>
+        <a href="stacks.html">STACKS <span>→</span></a>
+        <a href="index.html#monthly">DESTACADOS <span>→</span></a>
+        <a href="index.html#categories">FAMILIAS <span>→</span></a>
+      </nav>
+      <a class="mobile-studio-link" data-studio-admin-link href="studio.html" hidden>DEV STUDIO</a>
+      <a class="mobile-studio-link" data-studio-admin-link href="article-studio.html" hidden>ARTICLE STUDIO</a>
+    </div>
+  </div>
+
+  <main class="stacks-page">
+    <section class="stack-hero section-shell">
+      <div class="stack-hero-copy">
+        <span class="stack-kicker">PLUGIN MATCH · SIGNAL CHAINS</span>
+        <h1>STACKS</h1>
+        <p>Cadenas de producción ordenadas y explicadas paso a paso. Descubre cómo otros productores combinan plugins, guarda tus favoritas o crea tu propia versión.</p>
+        <div class="stack-hero-actions">
+          <a class="stack-primary-action" href="stack-builder.html">+ CREAR STACK</a>
+          <a class="stack-secondary-action" href="plugins.html">EXPLORAR PLUGINS</a>
+        </div>
+      </div>
+      <div class="stack-hero-visual" aria-hidden="true"><span>01</span><i></i><span>02</span><i></i><span>03</span><i></i><span>04</span></div>
+    </section>
+
+    <section class="stack-browser section-shell">
+      <div class="stack-browser-head">
+        <div><span class="stack-kicker">DISCOVER</span><h2>CADENAS PUBLICADAS</h2></div>
+        <p id="stackSummary">Cargando Stacks…</p>
+      </div>
+      <div class="stack-toolbar">
+        <div class="stack-filter-tabs" role="tablist" aria-label="Tipo de stack">
+          <button class="is-active" type="button" data-stack-filter="all">TODOS</button>
+          <button type="button" data-stack-filter="official">PLUGIN MATCH</button>
+          <button type="button" data-stack-filter="community">COMUNIDAD</button>
+          <button type="button" data-stack-filter="saved">GUARDADOS</button>
+        </div>
+        <select id="stackCategoryFilter" aria-label="Filtrar por categoría"><option value="">TODAS LAS CATEGORÍAS</option></select>
+      </div>
+      <div class="stack-grid" id="stackGrid" aria-live="polite"></div>
+      <div class="stack-empty" id="stackEmpty" hidden><strong>NO ENCONTRAMOS STACKS</strong><p>Prueba con otra búsqueda o crea una cadena nueva.</p><a href="stack-builder.html">CREAR STACK →</a></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="module-defaults.js"></script>
+  <script src="catalogo-inicial.js"></script>
+  <script src="excel-importer.js"></script>
+  <script src="studio-storage.js"></script>
+  <script src="public-catalog.js?v=1.7.1"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="auth-config.js"></script>
+  <script src="auth.js"></script>
+  <script src="studio-admin-link.js?v=1.7.0"></script>
+  <script src="ui.js?v=1.7.0.3"></script>
+  <script src="stacks.js?v=1.8.0"></script>
+</body>
+</html>

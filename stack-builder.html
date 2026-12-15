@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Stack Builder · PLUGIN MATCH</title>
+  <link rel="icon" href="assets/brand/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=1.8.0" />
+  <link rel="stylesheet" href="account.css" />
+  <link rel="stylesheet" href="stack-builder.css?v=1.8.0" />
+</head>
+<body class="stack-builder-body">
+  <div class="stack-builder-gate" id="stackBuilderGate">
+    <div class="stack-builder-gate-card"><span>PLUGIN MATCH · STACK BUILDER</span><h1 id="stackBuilderGateTitle">Verificando cuenta</h1><p id="stackBuilderGateText">Cargando tu biblioteca de Stacks.</p><button id="stackBuilderGateAction" type="button" hidden>INICIAR SESIÓN</button></div>
+  </div>
+
+  <header class="stack-builder-header">
+    <div><a href="index.html">PLUGIN MATCH</a><span>STACK BUILDER</span></div>
+    <nav><a href="stacks.html" target="_blank">VER STACKS ↗</a><a href="plugins.html">CATÁLOGO</a><button class="avatar-button" type="button" aria-label="Cuenta" data-account-placeholder><span class="avatar-head"></span><span class="avatar-body"></span></button></nav>
+  </header>
+
+  <main class="stack-builder-layout">
+    <aside class="stack-library">
+      <div class="stack-library-head"><div><span>MY CHAINS</span><strong>MIS STACKS</strong></div><button id="newStackBtn" type="button">+ NUEVO</button></div>
+      <label class="stack-library-search"><input id="stackLibrarySearch" type="search" placeholder="Buscar stack…"></label>
+      <div class="stack-library-list" id="stackLibraryList"></div>
+    </aside>
+
+    <section class="stack-editor">
+      <div class="stack-editor-topbar">
+        <div><span id="stackStatusLabel">SIN SELECCIÓN</span><small id="stackStatusMeta">Selecciona o crea un Stack</small></div>
+        <div class="stack-editor-actions"><button id="deleteStackBtn" class="danger" type="button" disabled>ELIMINAR</button><button id="unpublishStackBtn" class="danger" type="button" disabled>DESPUBLICAR</button><button id="saveStackDraftBtn" class="secondary" type="button" disabled>GUARDAR BORRADOR</button><button id="publishStackBtn" class="primary" type="button" disabled>PUBLICAR</button></div>
+      </div>
+
+      <div class="stack-editor-scroll">
+        <section class="stack-editor-section">
+          <div class="stack-section-heading"><span>01</span><div><strong>IDENTIDAD DEL STACK</strong><small>Define el propósito de la cadena y cómo aparecerá públicamente.</small></div></div>
+          <div class="stack-field-grid two"><label><span>Título</span><input id="stackTitleInput" type="text" maxlength="120" placeholder="Modern Pop Vocal"></label><label><span>Slug</span><input id="stackSlugInput" type="text" maxlength="180" placeholder="modern-pop-vocal"></label></div>
+          <div class="stack-field-grid two"><label><span>Categoría</span><select id="stackCategoryInput"><option>VOCALS</option><option>MIXING</option><option>MASTERING</option><option>DRUMS</option><option>GUITAR</option><option>SOUND DESIGN</option><option>SYNTHS</option><option>BUS PROCESSING</option><option>OTHER</option></select></label><label class="stack-official-toggle" id="stackOfficialWrap" hidden><span>Tipo</span><span class="stack-check"><input id="stackOfficialInput" type="checkbox"><strong>PLUGIN MATCH OFFICIAL</strong></span></label></div>
+          <label><span>Descripción</span><textarea id="stackDescriptionInput" rows="4" maxlength="1200" placeholder="Explica el objetivo general de esta cadena…"></textarea></label>
+        </section>
+
+        <section class="stack-editor-section">
+          <div class="stack-section-heading"><span>02</span><div><strong>CADENA DE SEÑAL</strong><small>Añade plugins, ordénalos y explica qué hace cada etapa.</small></div><span class="stack-step-count" id="stackStepCount">0 PASOS</span></div>
+          <div class="stack-plugin-selector">
+            <input id="stackPluginSearch" type="search" autocomplete="off" placeholder="Buscar plugin por nombre, marca o tipo…">
+            <div class="stack-plugin-results" id="stackPluginResults" hidden></div>
+          </div>
+          <div class="stack-chain-editor" id="stackChainEditor"></div>
+        </section>
+
+        <section class="stack-editor-section stack-publish-note">
+          <div class="stack-section-heading"><span>03</span><div><strong>PUBLICACIÓN</strong><small>Los borradores son privados. PUBLICAR hace visible la cadena y habilita guardado, compartir y forks.</small></div></div>
+          <div class="stack-publish-preview"><strong id="stackPreviewTitle">STACK SIN TÍTULO</strong><span id="stackPreviewMeta">0 PLUGINS · MIXING</span><a id="stackPublicPreviewLink" href="#" target="_blank" hidden>ABRIR STACK PUBLICADO ↗</a></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="auth-config.js"></script><script src="auth.js"></script>
+  <script src="module-defaults.js"></script><script src="catalogo-inicial.js"></script><script src="excel-importer.js"></script><script src="studio-storage.js"></script><script src="public-catalog.js?v=1.7.1"></script>
+  <script src="stack-builder.js?v=1.8.0"></script>
+</body>
+</html>

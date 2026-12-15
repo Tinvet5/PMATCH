@@ -36,3 +36,7 @@ The editorial system is now cloud-published through Supabase. Run `supabase-sche
 ## v1.7.1 — Plugin × Article Integration
 
 Article Studio can now insert live plugin blocks into article bodies and attach ordered related plugins. Published article relationships are indexed in Supabase so plugin modules automatically surface their related editorial articles. Article plugin cards reuse current catalogue metadata and support Quick Preview, Compare and direct module navigation. Run `supabase-schema-v1.7.1.sql` once after the v1.7.0 schema.
+
+## v1.8.0 — Stacks / Signal Chains
+
+PLUGIN MATCH now includes public Official + Community Stacks, an authenticated Stack Builder, ordered plugin chains with per-stage notes, save/share/fork workflows, reverse `USADO EN STACKS` discovery on plugin modules, and Article ↔ Stack associations. Stack drafts and public snapshots are separated so unpublished edits never leak. Run `supabase-schema-v1.8.0.sql` once after v1.7.1. See `SUPABASE-SETUP-v1.8.0.md` for the smoke-test sequence.

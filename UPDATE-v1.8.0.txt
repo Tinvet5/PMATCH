@@ -1,0 +1,10 @@
+PLUGIN MATCH v1.8.0 — STACKS / SIGNAL CHAINS
+
+1) Run supabase-schema-v1.8.0.sql ONCE in Supabase SQL Editor.
+2) Copy the Repo Overlay into the root of the existing GitHub repository.
+3) Allow matching files to overwrite, commit, and push.
+4) Hard refresh after GitHub Pages deploys.
+5) Test stack-builder.html → draft → publish → stacks.html → stack page.
+
+No new API keys or secrets are required.
+Do not rerun older Supabase schemas.

@@ -177,6 +177,29 @@
     }
   }
 
+  async function renderRelatedStacks(articleId) {
+    const section = $('#articleRelatedStacks');
+    const grid = $('#articleRelatedStacksGrid');
+    if (!section || !grid || !articleId || !Auth?.client) return;
+    try {
+      const { data, error } = await Auth.client.rpc('get_published_stacks_for_article', { target_article_id: articleId });
+      if (error) throw error;
+      const rows = Array.isArray(data) ? data : [];
+      section.hidden = rows.length === 0;
+      if (!rows.length) { grid.innerHTML = ''; return; }
+      grid.innerHTML = rows.map(row => `<a class="article-stack-card" href="stack.html?slug=${encodeURIComponent(row.slug)}">
+        <div class="article-stack-card-meta"><strong>${row.is_editorial ? 'PLUGIN MATCH OFFICIAL' : 'COMMUNITY STACK'}</strong><span>${escapeHTML(row.category || 'MIXING')}</span></div>
+        <h3>${escapeHTML(row.title || 'Stack')}</h3>
+        <p>${escapeHTML(row.description || 'Cadena de señal relacionada con este artículo.')}</p>
+        <div class="article-stack-card-footer"><span>${escapeHTML(row.owner_name || 'PLUGIN MATCH MEMBER')} · ${Number(row.item_count || 0)} PLUGINS</span><strong>VER STACK →</strong></div>
+      </a>`).join('');
+    } catch (error) {
+      console.warn('PLUGIN MATCH article stacks:', error);
+      section.hidden = true;
+      grid.innerHTML = '';
+    }
+  }
+
   function renderQuickPreview(module) {
     const modal = $('#articleQuickPreview');
     const root = $('#articleQuickPreviewContent');
@@ -292,6 +315,7 @@
       }
       $('#articleBody').innerHTML = (Array.isArray(content.blocks) ? content.blocks : []).map(renderBlock).join('');
       renderRelatedPlugins(content);
+      await renderRelatedStacks(row.article_id);
       $('#articleLoading').hidden = true;
       $('#articleContent').hidden = false;
       bindPluginActions();
