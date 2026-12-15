@@ -113,14 +113,15 @@
   function fillForm() {
     const current = state.current; if (!current) return;
     els.title.value = current.title || ''; els.slug.value = current.slug || ''; els.category.value = current.category || 'MIXING'; els.description.value = current.description || '';
-    els.official.checked = Boolean(current.is_editorial); els.officialWrap.hidden = !state.admin;
+    if (els.official) els.official.checked = Boolean(current.is_editorial);
+    if (els.officialWrap) els.officialWrap.hidden = !state.admin;
     state.slugTouched = Boolean(current.slug);
     renderChain(); updateStatus(); renderLibrary();
   }
 
   function readForm() {
     if (!state.current) return;
-    state.current.title = els.title.value.trim(); state.current.slug = els.slug.value.trim(); state.current.category = els.category.value; state.current.description = els.description.value.trim(); state.current.is_editorial = state.admin && els.official.checked;
+    state.current.title = els.title.value.trim(); state.current.slug = els.slug.value.trim(); state.current.category = els.category.value; state.current.description = els.description.value.trim(); state.current.is_editorial = Boolean(state.admin && els.official?.checked);
   }
 
   async function loadStacks() {
@@ -195,7 +196,11 @@
     if (!Auth.user) { setGate('signedout'); return; }
     try {
       const [{data:adminData}, modules] = await Promise.all([Auth.client.rpc('is_studio_admin'), Catalog?.getModules?.() || Promise.resolve([])]);
-      state.admin = adminData === true; state.modules = Array.isArray(modules) ? modules : []; els.officialWrap.hidden = !state.admin;
+      state.admin = adminData === true; state.modules = Array.isArray(modules) ? modules : [];
+      if (els.officialWrap) {
+        els.officialWrap.hidden = !state.admin;
+        if (!state.admin) els.officialWrap.remove();
+      }
       await loadStacks(); setGate('open');
       const requested = new URLSearchParams(location.search).get('id');
       if (requested) await loadStack(requested); else if (state.stacks[0]) await loadStack(state.stacks[0].stack_id); else newStack();

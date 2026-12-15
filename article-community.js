@@ -26,7 +26,9 @@
     loading: false,
     reportCommentId: null,
     reloadRequested: false,
-    replyComposer: null
+    replyComposer: null,
+    isAdmin: false,
+    adminUserId: null
   };
 
   const $ = (selector, scope = document) => scope.querySelector(selector);
@@ -210,6 +212,7 @@
       <button class="community-action ${reacted ? 'is-active' : ''}" type="button" data-action="react" aria-pressed="${reacted}">ÚTIL <span class="community-action-count">${reactionCount}</span></button>
       <button class="community-action" type="button" data-action="reply">RESPONDER</button>
       <button class="community-action" type="button" data-action="report">REPORTAR</button>
+      ${state.isAdmin ? '<button class="community-action is-danger" type="button" data-action="admin-delete">ELIMINAR · ADMIN</button>' : ''}
     `;
   }
 
@@ -230,7 +233,7 @@
       ? `<div class="community-author is-deleted"><strong>COMENTARIO ELIMINADO</strong><span>HILO CONSERVADO</span></div>`
       : `<div class="community-author"><strong>${escapeHTML(profileName(profile))}</strong>${profile.username ? `<span>@${escapeHTML(profile.username)}</span>` : ''}${categoryMarkup}</div>`;
     const bodyMarkup = deleted
-      ? `<div class="community-comment-body is-deleted" data-comment-body>Comentario eliminado por su autor.</div>`
+      ? `<div class="community-comment-body is-deleted" data-comment-body>${comment.deleted_by_admin ? 'Comentario eliminado por moderación.' : 'Comentario eliminado por su autor.'}</div>`
       : `<div class="community-comment-body" data-comment-body>${targetMarkup}${escapeHTML(comment.body)}${edited ? '<span class="community-edited">· EDITADO</span>' : ''}</div>`;
 
     return `
@@ -337,7 +340,7 @@
       const [{ data: comments, error: commentsError }, { data: counts, error: countsError }] = await Promise.all([
         client
           .from('article_comments')
-          .select('id,user_id,article_id,body,category,status,parent_comment_id,reply_to_user_id,is_deleted,created_at,updated_at,profiles!article_comments_user_id_fkey(username,display_name,avatar_url),reply_to_profile:profiles!article_comments_reply_to_user_id_fkey(username,display_name,avatar_url)')
+          .select('id,user_id,article_id,body,category,status,parent_comment_id,reply_to_user_id,is_deleted,deleted_by_admin,created_at,updated_at,profiles!article_comments_user_id_fkey(username,display_name,avatar_url),reply_to_profile:profiles!article_comments_reply_to_user_id_fkey(username,display_name,avatar_url)')
           .eq('article_id', articleId)
           .eq('status', 'visible')
           .order('created_at', { ascending: false }),
@@ -428,6 +431,7 @@
     if (button.dataset.action === 'reply') return startReply(comment, article);
     if (button.dataset.action === 'edit') return startEdit(comment, article);
     if (button.dataset.action === 'delete') return deleteComment(comment);
+    if (button.dataset.action === 'admin-delete') return adminDeleteComment(comment);
     if (button.dataset.action === 'report') return openReport(comment.id);
   }
 
@@ -615,6 +619,18 @@
     }
   }
 
+
+  async function adminDeleteComment(comment) {
+    if (!Auth?.user || !state.isAdmin || comment.is_deleted) return;
+    if (!window.confirm('¿Eliminar este comentario como administrador? El hilo se conservará.')) return;
+    try {
+      const { error } = await Auth.client.rpc('studio_moderate_comment', { p_source_kind: 'article', p_comment_id: comment.id, p_action: 'delete' });
+      if (error) throw error;
+      await loadComments();
+      showToast('COMENTARIO ELIMINADO POR MODERACIÓN');
+    } catch (error) { showToast(readableError(error)); }
+  }
+
   function openReport(commentId) {
     if (!Auth?.user) {
       showToast('INICIA SESIÓN PARA REPORTAR');
@@ -671,9 +687,23 @@
     }
   }
 
-  function handleAuthState() {
+
+  async function refreshAdminFlag() {
+    const uid = Auth?.user?.id || null;
+    if (!uid) { state.isAdmin = false; state.adminUserId = null; return; }
+    if (!Auth?.client) return;
+    if (state.adminUserId === uid) return;
+    try {
+      const { data, error } = await Auth.client.rpc('is_studio_admin');
+      state.isAdmin = !error && data === true;
+      state.adminUserId = uid;
+    } catch (_) { state.isAdmin = false; state.adminUserId = null; }
+  }
+
+  async function handleAuthState() {
     if (!articleId) return;
     closeReplyComposer();
+    await refreshAdminFlag();
     renderComposer();
     loadComments();
   }
@@ -682,8 +712,7 @@
     if (!articleId) articleId = window.PluginMatchArticle?.id || null;
     if (!articleId) return;
     buildShell();
-    renderComposer();
-    loadComments();
+    refreshAdminFlag().finally(() => { renderComposer(); loadComments(); });
   }
 
   if (articleId) startCommunity();

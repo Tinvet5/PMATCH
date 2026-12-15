@@ -41,3 +41,6 @@
 .related-plugin-editor-actions button{width:29px;height:29px;border:1px solid #303030;border-radius:50%;background:#171717;color:#777;cursor:pointer}
 .related-plugin-editor-actions button:hover{color:#fff;border-color:#555}
 @media(max-width:620px){.article-section-heading .related-plugin-count{display:none}.related-plugin-editor-item{align-items:flex-start}.related-plugin-editor-actions{padding-top:2px}.article-plugin-search-results{position:relative;top:auto;margin-top:6px;box-shadow:none}}
+
+/* v1.8.1 local recovery */
+.article-recovery-status{color:#657f68!important;font-size:7px!important;font-weight:900;letter-spacing:.08em;text-transform:uppercase}.article-recovery-status:empty{display:none}

@@ -10,7 +10,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=1.8.0" />
   <link rel="stylesheet" href="account.css" />
-  <link rel="stylesheet" href="article-studio.css?v=1.8.0" />
+  <link rel="stylesheet" href="article-studio.css?v=1.8.1" />
+  <link rel="stylesheet" href="studio-nav.css?v=1.8.1" />
 </head>
 <body class="article-studio-body">
   <div class="article-studio-gate" id="articleStudioGate">
@@ -19,7 +20,7 @@
 
   <header class="article-studio-header">
     <div><a href="index.html">PLUGIN MATCH</a><span>ARTICLE STUDIO</span></div>
-    <nav><a href="noticias.html" target="_blank">VER NOTICIAS ↗</a><a href="stack-builder.html">STACK BUILDER</a><a href="studio.html">PLUGIN STUDIO</a><button class="avatar-button" type="button" aria-label="Cuenta" data-account-placeholder><span class="avatar-head"></span><span class="avatar-body"></span></button></nav>
+    <nav><a href="noticias.html" target="_blank">VER NOTICIAS ↗</a><a href="studio-dashboard.html">STUDIO</a><button class="avatar-button" type="button" aria-label="Cuenta" data-account-placeholder><span class="avatar-head"></span><span class="avatar-body"></span></button></nav>
   </header>
 
   <main class="article-studio-layout">
@@ -31,7 +32,7 @@
 
     <section class="article-editor">
       <div class="article-editor-topbar">
-        <div><span id="articleStatusLabel">SIN SELECCIÓN</span><small id="articleStatusMeta">Selecciona o crea un artículo</small></div>
+        <div><span id="articleStatusLabel">SIN SELECCIÓN</span><small id="articleStatusMeta">Selecciona o crea un artículo</small><small id="articleRecoveryStatus" class="article-recovery-status">RECUPERACIÓN LOCAL ACTIVA</small></div>
         <div class="article-editor-actions"><button id="historyArticleBtn" class="secondary" type="button" disabled>HISTORIAL</button><button id="unpublishArticleBtn" class="danger" type="button" disabled>DESPUBLICAR</button><button id="saveArticleBtn" class="secondary" type="button" disabled>GUARDAR BORRADOR</button><button id="publishArticleBtn" class="primary" type="button" disabled>PUBLICAR</button></div>
       </div>
 
@@ -82,6 +83,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="auth-config.js"></script><script src="auth.js"></script>
   <script src="module-defaults.js"></script><script src="catalogo-inicial.js"></script><script src="excel-importer.js"></script><script src="studio-storage.js"></script><script src="public-catalog.js?v=1.7.1"></script>
-  <script src="article-studio.js?v=1.8.0"></script>
+  <script src="article-studio.js?v=1.8.1"></script>
+  <script src="studio-nav.js?v=1.8.1"></script>
 </body>
 </html>

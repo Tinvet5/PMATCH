@@ -1,0 +1,7 @@
+PLUGIN MATCH v1.8.1 — Unified Studio + Moderation + Article Recovery
+
+1) Run supabase-schema-v1.8.1.sql ONCE after corrected v1.8.0.
+2) Copy this overlay into the repository root and overwrite matching files.
+3) Commit/push.
+4) Hard refresh.
+5) Open studio-dashboard.html with a Studio Admin account.

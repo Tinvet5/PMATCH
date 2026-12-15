@@ -11,7 +11,12 @@
     stacks: [],
     current: null,
     busy: false,
-    search: ''
+    search: '',
+    authUserId: null,
+    recoveryHash: '',
+    recoveryNote: '',
+    recoveryBusy: false,
+    dirty: false
   };
 
   const els = {
@@ -42,6 +47,7 @@
     relatedStackCount: $('#relatedStackCount'),
     status: $('#articleStatusLabel'),
     meta: $('#articleStatusMeta'),
+    recovery: $('#articleRecoveryStatus'),
     save: $('#saveArticleBtn'),
     publish: $('#publishArticleBtn'),
     unpublish: $('#unpublishArticleBtn'),
@@ -78,6 +84,115 @@
   function clone(value) {
     return JSON.parse(JSON.stringify(value));
   }
+
+  const RECOVERY_DB = 'pluginMatchArticleRecoveryDB';
+  const RECOVERY_STORE = 'drafts';
+  const RECOVERY_VERSION = 1;
+
+  function openRecoveryDB() {
+    return new Promise((resolve, reject) => {
+      const request = indexedDB.open(RECOVERY_DB, RECOVERY_VERSION);
+      request.onupgradeneeded = () => {
+        const db = request.result;
+        if (!db.objectStoreNames.contains(RECOVERY_STORE)) db.createObjectStore(RECOVERY_STORE, { keyPath: 'key' });
+      };
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+  }
+
+  async function recoveryStore(mode, operation) {
+    const db = await openRecoveryDB();
+    try {
+      return await new Promise((resolve, reject) => {
+        const tx = db.transaction(RECOVERY_STORE, mode);
+        const store = tx.objectStore(RECOVERY_STORE);
+        const request = operation(store);
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+    } finally { db.close(); }
+  }
+
+  function recoveryKey(article = state.current) {
+    const uid = Auth?.user?.id || state.authUserId || 'unknown';
+    return `${uid}:${article?.article_id ? `article:${article.article_id}` : 'new'}`;
+  }
+
+  function setRecoveryNote(message = '') {
+    state.recoveryNote = message;
+    if (els.recovery) els.recovery.textContent = message;
+  }
+
+  async function getRecovery(article) {
+    try { return await recoveryStore('readonly', store => store.get(recoveryKey(article))); }
+    catch (error) { console.warn('Article recovery read:', error); return null; }
+  }
+
+  async function deleteRecoveryByKey(key) {
+    try { await recoveryStore('readwrite', store => store.delete(key)); }
+    catch (error) { console.warn('Article recovery delete:', error); }
+  }
+
+  async function persistRecoveryNow() {
+    if (!state.current || !Auth?.user || state.recoveryBusy) return;
+    try {
+      const content = readContent();
+      if (!state.dirty) return;
+      const signature = JSON.stringify({
+        article_id: state.current.article_id || null,
+        slug: els.slug.value.trim(),
+        status: state.current.status || 'draft',
+        version_number: state.current.version_number || 0,
+        content
+      });
+      if (signature === state.recoveryHash) return;
+      const snapshot = {
+        key: recoveryKey(),
+        article_id: state.current.article_id || null,
+        slug: els.slug.value.trim(),
+        status: state.current.status || 'draft',
+        version_number: state.current.version_number || 0,
+        content,
+        savedAt: new Date().toISOString(),
+        userId: Auth.user.id
+      };
+      state.recoveryBusy = true;
+      await recoveryStore('readwrite', store => store.put(snapshot));
+      state.recoveryHash = signature;
+      setRecoveryNote(`RECUPERACIÓN LOCAL · ${new Date(snapshot.savedAt).toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit'})}`);
+    } catch (error) {
+      console.warn('Article recovery write:', error);
+      setRecoveryNote('RECUPERACIÓN LOCAL NO DISPONIBLE');
+    } finally { state.recoveryBusy = false; }
+  }
+
+  async function restoreRecoveryFor(article) {
+    const local = await getRecovery(article);
+    if (!local?.content) return article;
+    const cloudTime = Date.parse(article?.updated_at || article?.created_at || '') || 0;
+    const localTime = Date.parse(local.savedAt || '') || 0;
+    if (article?.article_id && localTime <= cloudTime + 250) return article;
+    const restored = clone(article || {});
+    restored.article_id = local.article_id || restored.article_id || null;
+    restored.slug = local.slug || restored.slug || '';
+    restored.status = local.status || restored.status || 'draft';
+    restored.version_number = local.version_number ?? restored.version_number ?? 0;
+    restored.draft_content = normalizeContent(local.content);
+    state.dirty = true;
+    setRecoveryNote(`BORRADOR LOCAL RECUPERADO · ${new Date(local.savedAt).toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit'})}`);
+    toast('BORRADOR LOCAL RECUPERADO ✓');
+    return restored;
+  }
+
+  async function markCloudSynced(oldKey = null) {
+    if (oldKey) await deleteRecoveryByKey(oldKey);
+    await deleteRecoveryByKey(recoveryKey());
+    state.recoveryHash = '';
+    state.dirty = false;
+    setRecoveryNote('SIN CAMBIOS LOCALES PENDIENTES');
+  }
+
 
   async function waitForAuth() {
     if (Auth?.ready) return;
@@ -213,9 +328,14 @@
         return;
       }
       state.admin = true;
+      state.authUserId = Auth.user.id;
       setGate('open');
       await Promise.all([loadModules(), loadStacks()]);
       await loadArticles();
+      if (!state.current) {
+        const recoveredNew = await getRecovery({ article_id: null });
+        if (recoveredNew?.content) await newArticle();
+      }
     } catch (error) {
       console.error(error);
       setGate('error', error.message);
@@ -257,24 +377,40 @@
     status();
   }
 
-  function selectArticle(id) {
+  async function selectArticle(id) {
+    await persistRecoveryNow();
     const row = state.articles.find(article => article.article_id === id);
     if (!row) return;
-    state.current = clone(row);
-    state.current.draft_content = normalizeContent(state.current.draft_content);
+    let next = clone(row);
+    next.draft_content = normalizeContent(next.draft_content);
+    state.dirty = false;
+    next = await restoreRecoveryFor(next);
+    state.current = next;
+    state.recoveryHash = '';
     fillForm();
     renderList();
     status();
   }
 
-  function newArticle() {
-    state.current = {
-      article_id: null,
-      slug: '',
-      status: 'draft',
-      draft_content: defaultContent(),
-      version_number: 0
-    };
+  async function newArticle({ forceBlank = false } = {}) {
+    await persistRecoveryNow();
+    state.dirty = false;
+    if (forceBlank) await deleteRecoveryByKey(recoveryKey({ article_id: null }));
+    const recovered = forceBlank ? null : await getRecovery({ article_id: null });
+    if (recovered?.content) {
+      state.current = await restoreRecoveryFor({ article_id: null, slug: recovered.slug || '', status: recovered.status || 'draft', draft_content: defaultContent(), version_number: recovered.version_number || 0 });
+    } else {
+      state.current = {
+        article_id: null,
+        slug: '',
+        status: 'draft',
+        draft_content: defaultContent(),
+        version_number: 0
+      };
+      state.dirty = false;
+      setRecoveryNote('NUEVO BORRADOR · RECUPERACIÓN ACTIVA');
+    }
+    state.recoveryHash = '';
     fillForm();
     renderList();
     status();
@@ -661,6 +797,7 @@
     state.busy = true;
     controls(false);
     try {
+      const previousRecoveryKey = recoveryKey();
       let content = readContent();
       if (!content.title) throw new Error('Añade un título antes de guardar.');
       const slug = slugify(els.slug.value || content.title);
@@ -682,6 +819,7 @@
         state.current.version_number = row.version_number;
         state.current.updated_at = row.updated_at;
       }
+      await markCloudSynced(previousRecoveryKey);
       if (!silent) toast('BORRADOR GUARDADO ✓');
       await loadArticles();
       return state.current;
@@ -759,7 +897,7 @@
   }
 
   els.gateAction.addEventListener('click', () => Auth?.open?.('signin'));
-  els.newBtn.addEventListener('click', newArticle);
+  els.newBtn.addEventListener('click', () => newArticle({ forceBlank: true }));
   els.search.addEventListener('input', event => {
     state.search = event.target.value;
     renderList();
@@ -785,9 +923,23 @@
   els.history.addEventListener('click', openHistory);
   $$('[data-history-close]').forEach(button => button.addEventListener('click', () => { els.historyModal.hidden = true; }));
   window.addEventListener('pluginmatch:auth-state', () => {
+    const nextUserId = Auth?.user?.id || null;
+    if (nextUserId === state.authUserId) return;
+    persistRecoveryNow();
     state.admin = false;
+    state.current = null;
+    state.authUserId = nextUserId;
     checkAccess();
   });
+
+  document.querySelector('.article-editor')?.addEventListener('input', () => { state.dirty = true; }, true);
+  document.querySelector('.article-editor')?.addEventListener('change', () => { state.dirty = true; }, true);
+  document.querySelector('.article-editor')?.addEventListener('click', event => {
+    if (event.target.closest('[data-add-block],[data-block-remove],[data-block-up],[data-block-down],[data-related-up],[data-related-down],[data-related-remove],[data-related-stack-up],[data-related-stack-down],[data-related-stack-remove]')) state.dirty = true;
+  }, true);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') persistRecoveryNow(); });
+  window.addEventListener('pagehide', () => { persistRecoveryNow(); });
+  setInterval(() => { if (document.visibilityState === 'visible') persistRecoveryNow(); }, 1800);
 
   checkAccess();
 })();
