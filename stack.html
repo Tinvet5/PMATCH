@@ -11,16 +11,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500;1,600;1,700&family=Roboto+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=1.8.0" />
   <link rel="stylesheet" href="account.css" />
-  <link rel="stylesheet" href="stacks.css?v=1.8.0" />
+  <link rel="stylesheet" href="stacks.css?v=1.8.1.2" />
 </head>
 <body data-page="stack-detail">
   <header class="site-header compact-header">
     <a class="site-brand" href="index.html"><span>PLUGIN MATCH</span><small>Audio learning platform</small></a>
-    <nav class="main-nav" aria-label="Navegación principal"><a href="plugins.html">CATÁLOGO</a><a href="noticias.html">NOTICIAS</a><a class="is-current" href="stacks.html">STACKS</a><a href="index.html#monthly">DESTACADOS</a><a href="index.html#categories">FAMILIAS</a></nav>
+    <nav class="main-nav" aria-label="Navegación principal"><a href="plugins.html">CATÁLOGO</a><a href="noticias.html">NOTICIAS</a><a class="is-current" href="stacks.html">STACKS</a></nav>
     <button class="avatar-button" type="button" aria-label="Cuenta" data-account-placeholder><span class="avatar-head"></span><span class="avatar-body"></span></button>
     <button class="mobile-menu-button" id="mobileMenuButton" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileNavPanel"><span></span><span></span></button>
   </header>
-  <div class="mobile-nav-panel" id="mobileNavPanel" hidden><button class="mobile-nav-backdrop" type="button" data-mobile-nav-dismiss aria-label="Cerrar menú"></button><div class="mobile-nav-sheet"><div class="mobile-nav-top"><strong>PLUGIN MATCH</strong><button id="mobileNavClose" class="mobile-nav-close" type="button" aria-label="Cerrar menú">×</button></div><nav><a href="plugins.html">CATÁLOGO <span>→</span></a><a href="noticias.html">NOTICIAS <span>→</span></a><a href="stacks.html">STACKS <span>→</span></a><a href="index.html#monthly">DESTACADOS <span>→</span></a><a href="index.html#categories">FAMILIAS <span>→</span></a></nav><a class="mobile-studio-link" data-studio-admin-link href="studio-dashboard.html" hidden>STUDIO</a></div></div>
+  <div class="mobile-nav-panel" id="mobileNavPanel" hidden><button class="mobile-nav-backdrop" type="button" data-mobile-nav-dismiss aria-label="Cerrar menú"></button><div class="mobile-nav-sheet"><div class="mobile-nav-top"><strong>PLUGIN MATCH</strong><button id="mobileNavClose" class="mobile-nav-close" type="button" aria-label="Cerrar menú">×</button></div><nav><a href="plugins.html">CATÁLOGO <span>→</span></a><a href="noticias.html">NOTICIAS <span>→</span></a><a href="stacks.html">STACKS <span>→</span></a></nav><a class="mobile-studio-link" data-studio-admin-link href="studio-dashboard.html" hidden>STUDIO</a></div></div>
 
   <main class="stack-detail-page" id="stackPage" hidden>
     <section class="stack-detail-hero section-shell">
@@ -39,8 +39,13 @@
     </section>
 
     <section class="stack-chain-shell section-shell">
-      <div class="stack-chain-heading"><div><span class="stack-kicker">SIGNAL FLOW</span><h2>CADENA</h2></div><p>El orden representa el flujo de señal de arriba hacia abajo.</p></div>
-      <div class="stack-chain" id="stackChain"></div>
+      <div class="stack-chain-heading">
+        <div><span class="stack-kicker">SIGNAL FLOW</span><h2>CADENA</h2></div>
+        <div class="stack-chain-navigation"><p>SEÑAL DE IZQUIERDA A DERECHA · DESLIZA PARA CONTINUAR</p>
+          <div class="stack-chain-scroll-buttons"><button type="button" id="stackChainPrev" aria-label="Ver plugins anteriores" disabled>←</button><button type="button" id="stackChainNext" aria-label="Ver siguientes plugins" disabled>→</button></div>
+        </div>
+      </div>
+      <div class="stack-chain" id="stackChain" role="region" aria-label="Cadena de señal horizontal, desplazable" tabindex="0"></div>
     </section>
   </main>
 
@@ -52,6 +57,6 @@
   <script src="module-defaults.js"></script><script src="catalogo-inicial.js"></script><script src="excel-importer.js"></script><script src="studio-storage.js"></script><script src="public-catalog.js?v=1.7.1"></script>
   <script src="compare-state.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="auth-config.js"></script><script src="auth.js"></script><script src="studio-admin-link.js?v=1.8.1"></script><script src="ui.js?v=1.7.0.3"></script>
-  <script src="stack.js?v=1.8.0"></script>
+  <script src="stack.js?v=1.8.1.2"></script>
 </body>
 </html>

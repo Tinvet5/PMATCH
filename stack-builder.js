@@ -9,7 +9,7 @@
     gate: $('#stackBuilderGate'), gateTitle: $('#stackBuilderGateTitle'), gateText: $('#stackBuilderGateText'), gateAction: $('#stackBuilderGateAction'),
     list: $('#stackLibraryList'), listSearch: $('#stackLibrarySearch'), newBtn: $('#newStackBtn'),
     title: $('#stackTitleInput'), slug: $('#stackSlugInput'), category: $('#stackCategoryInput'), description: $('#stackDescriptionInput'),
-    officialWrap: $('#stackOfficialWrap'), official: $('#stackOfficialInput'), pluginSearch: $('#stackPluginSearch'), pluginResults: $('#stackPluginResults'), chain: $('#stackChainEditor'), stepCount: $('#stackStepCount'),
+    officialWrap: $('#stackOfficialWrap'), official: $('#stackOfficialInput'), pluginSearch: $('#stackPluginSearch'), pluginResults: $('#stackPluginResults'), chain: $('#stackChainEditor'), stepCount: $('#stackStepCount'), chainPrev: $('#builderChainPrev'), chainNext: $('#builderChainNext'),
     status: $('#stackStatusLabel'), meta: $('#stackStatusMeta'), save: $('#saveStackDraftBtn'), publish: $('#publishStackBtn'), unpublish: $('#unpublishStackBtn'), del: $('#deleteStackBtn'),
     previewTitle: $('#stackPreviewTitle'), previewMeta: $('#stackPreviewMeta'), publicLink: $('#stackPublicPreviewLink'), toast: $('#toast')
   };
@@ -81,17 +81,17 @@
     $$('[data-add-plugin]', els.pluginResults).forEach(button => button.addEventListener('click', () => {
       const module = moduleFor(button.dataset.addPlugin); if (!module || !state.current) return;
       state.current.items.push({ key: tempKey(), pluginId: String(module.id), note: '' });
-      els.pluginSearch.value = ''; els.pluginResults.hidden = true; renderChain(); updatePreview();
+      els.pluginSearch.value = ''; els.pluginResults.hidden = true; renderChain(); requestAnimationFrame(() => els.chain.scrollTo({ left: els.chain.scrollWidth, behavior: 'smooth' })); updatePreview();
     }));
   }
 
   function renderChain() {
     const items = state.current?.items || [];
     els.stepCount.textContent = `${items.length} ${items.length === 1 ? 'PASO' : 'PASOS'}`;
-    if (!items.length) { els.chain.innerHTML = '<div class="stack-chain-empty">Busca un plugin arriba para comenzar tu cadena.<br>El orden de arriba hacia abajo representa el flujo de señal.</div>'; updatePreview(); return; }
+    if (!items.length) { els.chain.innerHTML = '<div class="stack-chain-empty">Busca un plugin arriba para comenzar tu cadena.<br>El flujo de señal avanza de izquierda a derecha.</div>'; updatePreview(); requestAnimationFrame(updateChainEditorArrows); return; }
     els.chain.innerHTML = items.map((item,index) => {
       const module = moduleFor(item.pluginId);
-      return `<div class="stack-chain-editor-item" draggable="true" data-chain-index="${index}"><div class="stack-drag-handle" title="Arrastrar para reordenar">${String(index+1).padStart(2,'0')}</div><div class="stack-item-copy"><span>${escapeHTML(module?.developer || 'PLUGIN')}</span><strong>${escapeHTML(module?.name || item.pluginId)}</strong><small>${escapeHTML(module ? moduleMeta(module) : item.pluginId)}</small></div><div class="stack-item-actions"><button type="button" data-item-up="${index}" title="Subir">↑</button><button type="button" data-item-down="${index}" title="Bajar">↓</button><button type="button" data-item-remove="${index}" title="Quitar">×</button></div><textarea class="stack-item-note" rows="2" maxlength="1200" data-item-note="${index}" placeholder="¿Qué hace este plugin en esta etapa?">${escapeHTML(item.note || '')}</textarea></div>`;
+      return `<div class="stack-chain-editor-item" draggable="true" data-chain-index="${index}"><div class="stack-drag-handle" title="Arrastrar para reordenar">${String(index+1).padStart(2,'0')}</div><div class="stack-item-copy"><span>${escapeHTML(module?.developer || 'PLUGIN')}</span><strong>${escapeHTML(module?.name || item.pluginId)}</strong><small>${escapeHTML(module ? moduleMeta(module) : item.pluginId)}</small></div><div class="stack-item-actions"><button type="button" data-item-up="${index}" title="Mover a la izquierda" aria-label="Mover a la izquierda">←</button><button type="button" data-item-down="${index}" title="Mover a la derecha" aria-label="Mover a la derecha">→</button><button type="button" data-item-remove="${index}" title="Quitar">×</button></div><textarea class="stack-item-note" rows="2" maxlength="1200" data-item-note="${index}" placeholder="¿Qué hace este plugin en esta etapa?">${escapeHTML(item.note || '')}</textarea></div>`;
     }).join('');
 
     $$('[data-item-note]', els.chain).forEach(area => area.addEventListener('input', () => { const index = Number(area.dataset.itemNote); if (state.current?.items[index]) state.current.items[index].note = area.value; }));
@@ -106,9 +106,28 @@
       item.addEventListener('drop', event => { event.preventDefault(); const target = Number(item.dataset.chainIndex); if (state.dragIndex === null || target === state.dragIndex) return; const moved = state.current.items.splice(state.dragIndex,1)[0]; state.current.items.splice(target,0,moved); state.dragIndex = null; renderChain(); });
     });
     updatePreview();
+    requestAnimationFrame(updateChainEditorArrows);
   }
 
-  function moveItem(index,direction) { const target=index+direction; if (!state.current || target<0 || target>=state.current.items.length) return; [state.current.items[index],state.current.items[target]]=[state.current.items[target],state.current.items[index]]; renderChain(); }
+  function updateChainEditorArrows() {
+    const track = els.chain;
+    if (!track || !els.chainPrev || !els.chainNext) return;
+    const remaining = track.scrollWidth - track.clientWidth;
+    els.chainPrev.disabled = remaining < 3 || track.scrollLeft < 3;
+    els.chainNext.disabled = remaining < 3 || track.scrollLeft >= remaining - 3;
+  }
+  function scrollChainEditor(direction) {
+    const step = els.chain?.querySelector('.stack-chain-editor-item');
+    const distance = step ? step.getBoundingClientRect().width + 34 : 320;
+    els.chain?.scrollBy({ left: direction * distance, behavior: 'smooth' });
+  }
+  function moveItem(index,direction) {
+    const target=index+direction;
+    if (!state.current || target<0 || target>=state.current.items.length) return;
+    [state.current.items[index],state.current.items[target]]=[state.current.items[target],state.current.items[index]];
+    renderChain();
+    requestAnimationFrame(() => els.chain?.querySelector(`[data-chain-index="${target}"]`)?.scrollIntoView({ behavior:'smooth', block:'nearest', inline:'nearest' }));
+  }
 
   function fillForm() {
     const current = state.current; if (!current) return;
@@ -207,6 +226,18 @@
     } catch(error){ console.error(error); setGate('error',error.message); }
   }
 
+  els.chainPrev?.addEventListener('click', () => scrollChainEditor(-1));
+  els.chainNext?.addEventListener('click', () => scrollChainEditor(1));
+  els.chain?.addEventListener('scroll', updateChainEditorArrows, { passive:true });
+  // While dragging a step, edge-hover pans the track so distant positions stay reachable.
+  els.chain?.addEventListener('dragover', event => {
+    if (state.dragIndex === null) return;
+    const bounds = els.chain.getBoundingClientRect();
+    const margin = Math.min(76, bounds.width * 0.23);
+    if (event.clientX > bounds.right - margin) els.chain.scrollLeft += 18;
+    else if (event.clientX < bounds.left + margin) els.chain.scrollLeft -= 18;
+  });
+  window.addEventListener('resize', updateChainEditorArrows);
   els.gateAction?.addEventListener('click',()=>Auth?.open?.('signin'));
   els.newBtn?.addEventListener('click',newStack);
   els.listSearch?.addEventListener('input',()=>{ state.search=els.listSearch.value; renderLibrary(); });

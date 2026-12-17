@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=1.8.0" />
   <link rel="stylesheet" href="account.css" />
-  <link rel="stylesheet" href="stack-builder.css?v=1.8.1" />
+  <link rel="stylesheet" href="stack-builder.css?v=1.8.1.2" />
   <link rel="stylesheet" href="studio-nav.css?v=1.8.1" />
 </head>
 <body class="stack-builder-body">
@@ -50,7 +50,8 @@
             <input id="stackPluginSearch" type="search" autocomplete="off" placeholder="Buscar plugin por nombre, marca o tipo…">
             <div class="stack-plugin-results" id="stackPluginResults" hidden></div>
           </div>
-          <div class="stack-chain-editor" id="stackChainEditor"></div>
+          <div class="stack-editor-chain-toolbar"><span>FLUJO DE SEÑAL → IZQUIERDA A DERECHA</span><div><button id="builderChainPrev" type="button" aria-label="Desplazar cadena a la izquierda" disabled>←</button><button id="builderChainNext" type="button" aria-label="Desplazar cadena a la derecha" disabled>→</button></div></div>
+          <div class="stack-chain-editor" id="stackChainEditor" role="region" tabindex="0" aria-label="Editor horizontal de la cadena de señal"></div>
         </section>
 
         <section class="stack-editor-section stack-publish-note">
@@ -64,7 +65,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="auth-config.js"></script><script src="auth.js"></script>
   <script src="module-defaults.js"></script><script src="catalogo-inicial.js"></script><script src="excel-importer.js"></script><script src="studio-storage.js"></script><script src="public-catalog.js?v=1.7.1"></script>
-  <script src="stack-builder.js?v=1.8.1"></script>
+  <script src="stack-builder.js?v=1.8.1.2"></script>
   <script src="studio-nav.js?v=1.8.1"></script>
 </body>
 </html>

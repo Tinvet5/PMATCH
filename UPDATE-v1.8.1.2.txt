@@ -1,0 +1,17 @@
+PLUGIN MATCH v1.8.1.2 — HORIZONTAL STACKS & NAVIGATION
+
+1. Extract this ZIP directly over the root of your current v1.8.1.1 GitHub repository.
+2. Allow GitHub files to be merged/replaced, commit the changes, and push/deploy.
+3. Hard refresh the website or reopen it on mobile.
+
+WHAT CHANGED
+- Public Stacks now render a horizontal, swipeable signal path with connecting arrows.
+- Stack Builder has horizontal editing/reordering, navigation arrows and drag auto-pan.
+- Public top navigation is CATÁLOGO · NOTICIAS · STACKS only (desktop + mobile).
+
+WHAT STAYS UNCHANGED
+- Supabase SQL, comments, ratings, cloud publishing, existing Stack records.
+- Module backdrop artwork and module.css (including your customized opacity).
+- Featured/monthly and category sections remain on the homepage; Compare is still available from plugin controls.
+
+No new Supabase SQL migration required.

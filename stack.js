@@ -53,9 +53,27 @@
     els.origin.hidden = !row.source_stack_id;
     if (row.source_stack_id) els.origin.innerHTML = row.source_slug ? `BASADO EN <a href="stack.html?slug=${encodeURIComponent(row.source_slug)}">${escapeHTML(row.source_title || 'STACK ORIGINAL')} →</a>` : 'BASADO EN UN STACK EXISTENTE';
     els.chain.innerHTML = items.map(chainItem).join('');
+    els.chain.scrollLeft = 0;
     bindChainActions();
     els.page.hidden = false;
     updateSavedButton();
+    requestAnimationFrame(updateChainArrows);
+  }
+
+  function updateChainArrows() {
+    const track = els.chain;
+    const left = document.getElementById('stackChainPrev');
+    const right = document.getElementById('stackChainNext');
+    if (!track || !left || !right) return;
+    const remaining = track.scrollWidth - track.clientWidth;
+    left.disabled = remaining < 3 || track.scrollLeft < 3;
+    right.disabled = remaining < 3 || track.scrollLeft >= remaining - 3;
+  }
+
+  function scrollChain(direction) {
+    const step = els.chain?.querySelector('.stack-chain-step');
+    const distance = step ? step.getBoundingClientRect().width + 34 : 300;
+    els.chain?.scrollBy({ left: direction * distance, behavior: 'smooth' });
   }
 
   function updateSavedButton() {
@@ -157,6 +175,10 @@
     } catch (error) { console.error(error); els.error.hidden = false; }
   }
 
+  document.getElementById('stackChainPrev')?.addEventListener('click', () => scrollChain(-1));
+  document.getElementById('stackChainNext')?.addEventListener('click', () => scrollChain(1));
+  els.chain?.addEventListener('scroll', updateChainArrows, { passive: true });
+  window.addEventListener('resize', updateChainArrows);
   els.save?.addEventListener('click', toggleSaved);
   els.fork?.addEventListener('click', forkStack);
   els.share?.addEventListener('click', shareStack);
