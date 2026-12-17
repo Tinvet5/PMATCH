@@ -715,8 +715,8 @@ body.module-share-open { overflow: hidden; }
   background-size: cover;
   background-position: center 22%;
   background-repeat: no-repeat;
-  opacity: .24;
-  filter: blur(6px) saturate(.72) brightness(.56) contrast(.92);
+  opacity: .75;
+  filter: blur(6px) saturate(.72) brightness(.56) contrast(.35);
   transform: scale(1.035);
   transform-origin: center;
 }
