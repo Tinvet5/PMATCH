@@ -1,0 +1,19 @@
+PLUGIN MATCH v1.8.2 — STACK INTELLIGENCE
+=======================================
+1. Make a backup of your current GitHub repository.
+2. Extract the REPO-OVERLAY ZIP to the repository ROOT.
+3. Let the six matching Stack files overwrite existing versions.
+4. Commit and push; reload Stack Builder / a published Stack (Ctrl+F5).
+5. No Supabase SQL is required.
+
+TEST:
+- Open Stack Builder and create/open a chain.
+- Click + AÑADIR CONTEXTO EDUCATIVO on a stage.
+- Select its role; write 'Por qué' and 'Consejo'. Add an optional alternate plugin.
+- GUARDAR BORRADOR, then PUBLICAR.
+- Open the published Stack: see role label and ENTENDER ETAPA.
+- Open ENTENDER ESTA CADENA for the summary.
+- Try CREAR MI VERSIÓN and verify the context remains attached to that step.
+- Edit a published Stack and GUARDAR BORRADOR without publishing; confirm the live Stack does not change.
+
+NOTE: This overlay intentionally does not change module.css, preserving your custom collage opacity.

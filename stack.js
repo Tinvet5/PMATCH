@@ -14,7 +14,9 @@
     page: $('#stackPage'), error: $('#stackError'), badge: $('#stackBadge'), category: $('#stackCategory'), count: $('#stackCount'),
     title: $('#stackTitle'), description: $('#stackDescription'), author: $('#stackAuthor'), published: $('#stackPublished'), chain: $('#stackChain'),
     save: $('#saveStackBtn'), fork: $('#forkStackBtn'), share: $('#shareStackBtn'), edit: $('#editStackBtn'), origin: $('#stackForkOrigin'),
-    modal: $('#stackPreviewModal'), preview: $('#stackPreviewContent'), toast: $('#toast')
+    modal: $('#stackPreviewModal'), preview: $('#stackPreviewContent'), toast: $('#toast'),
+    learning: $('#stackLearningShell'), learningIntro: $('#stackLearningIntro'), learningStages: $('#stackLearningStages'),
+    inspector: $('#stackStageInspector')
   };
 
   function escapeHTML(value) { const div = document.createElement('div'); div.textContent = String(value ?? ''); return div.innerHTML; }
@@ -25,17 +27,29 @@
   function metaFor(module) { return [module?.category, module?.subtype].filter(Boolean).join(' · ') || Catalog?.familyFor?.(module)?.label || 'PLUGIN'; }
   function dateLabel(value) { if (!value) return ''; try { return new Intl.DateTimeFormat('es-CL', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(value)); } catch { return ''; } }
 
+  const ROLE_LABELS = Object.freeze({
+    'eq-correctiva':'EQ correctiva', 'eq-tonal':'EQ tonal', 'compresion':'Compresión', 'de-essing':'De-essing',
+    'saturacion':'Saturación / color', 'distorsion':'Distorsión', 'transitorios':'Procesamiento de transitorios',
+    'reverb':'Reverb / ambiente', 'delay':'Delay / eco', 'modulacion':'Modulación',
+    'limitacion':'Limitación / control de picos', 'utilidad':'Utilidad / enrutamiento',
+    'medicion':'Medición / análisis', 'otra':'Otra función'
+  });
+  const roleLabel = role => ROLE_LABELS[role] || '';
+  const hasLearning = item => Boolean(roleLabel(item?.role) || item?.why || item?.tip || (Array.isArray(item?.alternatives) && item.alternatives.length));
+  function learningButton(item,index) { return hasLearning(item) ? `<button type="button" class="stack-stage-learn-btn" data-stage-learn="${index}" aria-controls="stackStageInspector" aria-expanded="false">ENTENDER ETAPA <span aria-hidden="true">↗</span></button>` : ''; }
+
   function chainItem(item, index) {
     const module = moduleFor(item.pluginId);
     const pluginId = item.pluginId || '';
-    if (!module) return `<div class="stack-chain-step"><div class="stack-step-number">${String(index + 1).padStart(2, '0')}</div><article class="stack-step-card"><div class="stack-step-copy"><span>PLUGIN</span><h3>Contenido no disponible</h3><small>${escapeHTML(pluginId)}</small>${item.note ? `<p class="stack-step-note">${escapeHTML(item.note)}</p>` : ''}</div></article></div>`;
+    if (!module) return `<div class="stack-chain-step"><div class="stack-step-number">${String(index + 1).padStart(2, '0')}</div><article class="stack-step-card"><div class="stack-step-copy"><span>PLUGIN</span><h3>Contenido no disponible</h3><small>${escapeHTML(pluginId)}</small>${item.note ? `<p class="stack-step-note">${escapeHTML(item.note)}</p>` : ''}</div>${learningButton(item,index)}</article></div>`;
     const comparing = Boolean(Compare?.has?.(module.id));
     return `<div class="stack-chain-step" data-stack-plugin="${escapeHTML(module.id)}">
       <div class="stack-step-number">${String(index + 1).padStart(2, '0')}</div>
       <article class="stack-step-card">
         <div class="stack-step-thumb"><img src="${escapeHTML(imageFor(module))}" alt="${escapeHTML(module.name || 'Plugin')}" loading="lazy"></div>
-        <div class="stack-step-copy"><span>${escapeHTML(module.developer || 'DESARROLLADOR')}</span><h3>${escapeHTML(module.name || 'Plugin')}</h3><small>${escapeHTML(metaFor(module))}</small>${item.note ? `<p class="stack-step-note">${escapeHTML(item.note)}</p>` : ''}</div>
+        <div class="stack-step-copy"><span>${escapeHTML(module.developer || 'DESARROLLADOR')}</span><h3>${escapeHTML(module.name || 'Plugin')}</h3><small>${escapeHTML(metaFor(module))}</small>${roleLabel(item.role) ? `<span class="stack-stage-role-public">${escapeHTML(roleLabel(item.role))}</span>` : ''}${item.note ? `<p class="stack-step-note">${escapeHTML(item.note)}</p>` : ''}</div>
         <div class="stack-step-actions"><button type="button" data-stack-preview="${escapeHTML(module.id)}">VISTA RÁPIDA</button><button type="button" data-stack-compare="${escapeHTML(module.id)}" aria-pressed="${comparing}">${comparing ? 'EN COMP. ✓' : 'COMPARAR +'}</button><a href="module.html?id=${encodeURIComponent(module.id)}">VER MÓDULO →</a></div>
+        ${learningButton(item,index)}
       </article>
     </div>`;
   }
@@ -55,9 +69,40 @@
     els.chain.innerHTML = items.map(chainItem).join('');
     els.chain.scrollLeft = 0;
     bindChainActions();
+    renderLearningOverview(items);
     els.page.hidden = false;
     updateSavedButton();
     requestAnimationFrame(updateChainArrows);
+  }
+
+  function renderLearningOverview(items) {
+    const descriptions = String(row?.description || '').trim();
+    const educational = items.some(hasLearning);
+    els.learning.hidden = !descriptions && !educational;
+    els.inspector.hidden = true;
+    els.inspector.innerHTML = '';
+    els.learningIntro.textContent = descriptions || 'Explora las funciones de cada etapa y consulta las explicaciones aportadas por su creador.';
+    const roles = items.map((item,index) => roleLabel(item.role) ? `<span><b>${String(index+1).padStart(2,'0')}</b> ${escapeHTML(roleLabel(item.role))}</span>` : '').filter(Boolean);
+    els.learningStages.innerHTML = roles.length ? roles.join('<span class="stack-role-flow-arrow" aria-hidden="true">→</span>') : '<small>Las funciones y los consejos son opcionales; no todas las cadenas incluyen información educativa.</small>';
+  }
+  function showStageEducation(index) {
+    const item = row?.items?.[index]; if (!item || !hasLearning(item)) return;
+    const alreadyOpen = !els.inspector.hidden && Number(els.inspector.dataset.stageIndex) === index;
+    $$('[data-stage-learn]', els.chain).forEach(button => { button.classList.remove('is-active'); button.setAttribute('aria-expanded','false'); });
+    if (alreadyOpen) { els.inspector.hidden = true; return; }
+    const module = moduleFor(item.pluginId);
+    const alts = (Array.isArray(item.alternatives) ? item.alternatives : []).map(moduleFor).filter(Boolean).slice(0,3);
+    els.inspector.dataset.stageIndex = String(index);
+    els.inspector.innerHTML = `<div class="stack-stage-inspector-top"><div><span>ETAPA ${String(index+1).padStart(2,'0')} · CONTEXTO DE PRODUCCIÓN</span><h3>${escapeHTML(module?.name || item.pluginId || 'Plugin')}</h3></div><button type="button" data-education-close aria-label="Cerrar explicación">×</button></div>
+      ${roleLabel(item.role) ? `<div class="stack-stage-detail-group"><strong>FUNCIÓN EN LA CADENA</strong><p>${escapeHTML(roleLabel(item.role))}</p></div>` : ''}
+      ${item.why ? `<div class="stack-stage-detail-group"><strong>¿POR QUÉ USARLO AQUÍ?</strong><p>${escapeHTML(item.why)}</p></div>` : ''}
+      ${item.tip ? `<div class="stack-stage-detail-group"><strong>CONSEJO DE PRODUCCIÓN</strong><p>${escapeHTML(item.tip)}</p></div>` : ''}
+      ${item.note ? `<div class="stack-stage-detail-group"><strong>NOTA DE LA ETAPA</strong><p>${escapeHTML(item.note)}</p></div>` : ''}
+      ${alts.length ? `<div class="stack-stage-detail-group"><strong>ALTERNATIVAS SUGERIDAS · NO MODIFICAN LA CADENA</strong><div class="stack-stage-alternatives">${alts.map(alt => `<div><span>${escapeHTML(alt.developer || 'DESARROLLADOR')}</span><b>${escapeHTML(alt.name || 'Plugin')}</b><a href="module.html?id=${encodeURIComponent(alt.id)}">VER MÓDULO ↗</a><button type="button" data-education-preview="${escapeHTML(alt.id)}">VISTA RÁPIDA</button></div>`).join('')}</div></div>` : ''}`;
+    els.inspector.hidden = false;
+    const button = els.chain.querySelector(`[data-stage-learn="${index}"]`);
+    if (button) { button.classList.add('is-active'); button.setAttribute('aria-expanded','true'); }
+    els.inspector.scrollIntoView({ behavior:'smooth', block:'nearest' });
   }
 
   function updateChainArrows() {
@@ -105,6 +150,7 @@
     toast(result.removed ? 'Plugin quitado de la comparación.' : 'Plugin añadido a la comparación.');
   }
   function bindChainActions() {
+    $$('[data-stage-learn]', els.chain).forEach(button => button.addEventListener('click', () => showStageEducation(Number(button.dataset.stageLearn))));
     $$('[data-stack-preview]').forEach(button => button.addEventListener('click', () => renderPreview(moduleFor(button.dataset.stackPreview))));
     $$('[data-stack-compare]').forEach(button => button.addEventListener('click', () => toggleCompare(button.dataset.stackCompare)));
   }
@@ -175,6 +221,11 @@
     } catch (error) { console.error(error); els.error.hidden = false; }
   }
 
+  els.inspector?.addEventListener('click', event => {
+    const close = event.target.closest('[data-education-close]');
+    if (close) { els.inspector.hidden=true; $$('[data-stage-learn]',els.chain).forEach(button => {button.classList.remove('is-active'); button.setAttribute('aria-expanded','false');}); return; }
+    const quick = event.target.closest('[data-education-preview]'); if (quick) renderPreview(moduleFor(quick.dataset.educationPreview));
+  });
   document.getElementById('stackChainPrev')?.addEventListener('click', () => scrollChain(-1));
   document.getElementById('stackChainNext')?.addEventListener('click', () => scrollChain(1));
   els.chain?.addEventListener('scroll', updateChainArrows, { passive: true });

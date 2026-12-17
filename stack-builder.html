@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=1.8.0" />
   <link rel="stylesheet" href="account.css" />
-  <link rel="stylesheet" href="stack-builder.css?v=1.8.1.2" />
+  <link rel="stylesheet" href="stack-builder.css?v=1.8.2" />
   <link rel="stylesheet" href="studio-nav.css?v=1.8.1" />
 </head>
 <body class="stack-builder-body">
@@ -41,7 +41,7 @@
           <div class="stack-section-heading"><span>01</span><div><strong>IDENTIDAD DEL STACK</strong><small>Define el propósito de la cadena y cómo aparecerá públicamente.</small></div></div>
           <div class="stack-field-grid two"><label><span>Título</span><input id="stackTitleInput" type="text" maxlength="120" placeholder="Modern Pop Vocal"></label><label><span>Slug</span><input id="stackSlugInput" type="text" maxlength="180" placeholder="modern-pop-vocal"></label></div>
           <div class="stack-field-grid two"><label><span>Categoría</span><select id="stackCategoryInput"><option>VOCALS</option><option>MIXING</option><option>MASTERING</option><option>DRUMS</option><option>GUITAR</option><option>SOUND DESIGN</option><option>SYNTHS</option><option>BUS PROCESSING</option><option>OTHER</option></select></label><label class="stack-official-toggle" id="stackOfficialWrap" hidden><span>Tipo</span><span class="stack-check"><input id="stackOfficialInput" type="checkbox"><strong>PLUGIN MATCH OFFICIAL</strong></span></label></div>
-          <label><span>Descripción</span><textarea id="stackDescriptionInput" rows="4" maxlength="1200" placeholder="Explica el objetivo general de esta cadena…"></textarea></label>
+          <label><span>Descripción / idea general</span><textarea id="stackDescriptionInput" rows="4" maxlength="1200" placeholder="Explica el objetivo de la cadena. También aparecerá en «Entender esta cadena». "></textarea></label>
         </section>
 
         <section class="stack-editor-section">
@@ -52,6 +52,24 @@
           </div>
           <div class="stack-editor-chain-toolbar"><span>FLUJO DE SEÑAL → IZQUIERDA A DERECHA</span><div><button id="builderChainPrev" type="button" aria-label="Desplazar cadena a la izquierda" disabled>←</button><button id="builderChainNext" type="button" aria-label="Desplazar cadena a la derecha" disabled>→</button></div></div>
           <div class="stack-chain-editor" id="stackChainEditor" role="region" tabindex="0" aria-label="Editor horizontal de la cadena de señal"></div>
+          <section id="stackEducationEditor" class="stack-education-editor" aria-labelledby="stackEducationTitle" hidden>
+            <div class="stack-education-editor-head"><div><span class="stack-education-kicker">CONTEXTO DE PRODUCCIÓN · OPCIONAL</span><h3 id="stackEducationTitle">EXPLICAR UNA ETAPA</h3><small id="stackEducationSelected">Selecciona un plugin de tu cadena.</small></div><button id="stackEducationClose" type="button" aria-label="Cerrar contexto de etapa">×</button></div>
+            <div class="stack-education-grid">
+              <label><span>FUNCIÓN EN LA CADENA</span><select id="stackEducationRole">
+                <option value="">Sin función especificada</option>
+                <option value="eq-correctiva">EQ correctiva</option><option value="eq-tonal">EQ tonal</option>
+                <option value="compresion">Compresión</option><option value="de-essing">De-essing</option>
+                <option value="saturacion">Saturación / color</option><option value="distorsion">Distorsión</option>
+                <option value="transitorios">Procesamiento de transitorios</option><option value="reverb">Reverb / ambiente</option>
+                <option value="delay">Delay / eco</option><option value="modulacion">Modulación</option>
+                <option value="limitacion">Limitación / control de picos</option><option value="utilidad">Utilidad / enrutamiento</option>
+                <option value="medicion">Medición / análisis</option><option value="otra">Otra función</option>
+              </select></label>
+              <label><span>¿POR QUÉ USARLO AQUÍ?</span><textarea id="stackEducationWhy" rows="3" maxlength="1200" placeholder="Describe qué aporta a esta cadena y por qué ocupa esta posición."></textarea></label>
+              <label><span>CONSEJO DE PRODUCCIÓN</span><textarea id="stackEducationTip" rows="3" maxlength="800" placeholder="Comparte un punto de partida o una recomendación práctica, sin ajustes universales."></textarea></label>
+              <div class="stack-alternative-editor"><span>ALTERNATIVAS PARA ESTA ETAPA (MÁX. 3)</span><small>Recomendaciones opcionales. No cambian el orden de la cadena.</small><input id="stackEducationAltSearch" type="search" autocomplete="off" placeholder="Buscar otro plugin que pueda cumplir esta función…"><div id="stackEducationAltResults" class="stack-alternative-results" hidden></div><div id="stackEducationAlternatives" class="stack-alternative-chips"></div></div>
+            </div>
+          </section>
         </section>
 
         <section class="stack-editor-section stack-publish-note">
@@ -65,7 +83,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="auth-config.js"></script><script src="auth.js"></script>
   <script src="module-defaults.js"></script><script src="catalogo-inicial.js"></script><script src="excel-importer.js"></script><script src="studio-storage.js"></script><script src="public-catalog.js?v=1.7.1"></script>
-  <script src="stack-builder.js?v=1.8.1.2"></script>
+  <script src="stack-builder.js?v=1.8.2"></script>
   <script src="studio-nav.js?v=1.8.1"></script>
 </body>
 </html>

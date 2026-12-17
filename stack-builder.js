@@ -3,7 +3,7 @@
   const Catalog = window.PluginMatchPublicCatalog;
   const $ = (selector, scope = document) => scope.querySelector(selector);
   const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
-  const state = { admin: false, stacks: [], modules: [], current: null, busy: false, search: '', slugTouched: false, dragIndex: null };
+  const state = { admin: false, stacks: [], modules: [], current: null, busy: false, search: '', slugTouched: false, dragIndex: null, selectedStageKey: null, educationOpen: false };
 
   const els = {
     gate: $('#stackBuilderGate'), gateTitle: $('#stackBuilderGateTitle'), gateText: $('#stackBuilderGateText'), gateAction: $('#stackBuilderGateAction'),
@@ -11,7 +11,10 @@
     title: $('#stackTitleInput'), slug: $('#stackSlugInput'), category: $('#stackCategoryInput'), description: $('#stackDescriptionInput'),
     officialWrap: $('#stackOfficialWrap'), official: $('#stackOfficialInput'), pluginSearch: $('#stackPluginSearch'), pluginResults: $('#stackPluginResults'), chain: $('#stackChainEditor'), stepCount: $('#stackStepCount'), chainPrev: $('#builderChainPrev'), chainNext: $('#builderChainNext'),
     status: $('#stackStatusLabel'), meta: $('#stackStatusMeta'), save: $('#saveStackDraftBtn'), publish: $('#publishStackBtn'), unpublish: $('#unpublishStackBtn'), del: $('#deleteStackBtn'),
-    previewTitle: $('#stackPreviewTitle'), previewMeta: $('#stackPreviewMeta'), publicLink: $('#stackPublicPreviewLink'), toast: $('#toast')
+    previewTitle: $('#stackPreviewTitle'), previewMeta: $('#stackPreviewMeta'), publicLink: $('#stackPublicPreviewLink'), toast: $('#toast'),
+    education: $('#stackEducationEditor'), educationSelected: $('#stackEducationSelected'), educationClose: $('#stackEducationClose'),
+    educationRole: $('#stackEducationRole'), educationWhy: $('#stackEducationWhy'), educationTip: $('#stackEducationTip'),
+    altSearch: $('#stackEducationAltSearch'), altResults: $('#stackEducationAltResults'), altSelected: $('#stackEducationAlternatives')
   };
 
   function escapeHTML(value) { const div = document.createElement('div'); div.textContent = String(value ?? ''); return div.innerHTML; }
@@ -31,6 +34,19 @@
   function blankStack() {
     return { stack_id: null, slug: '', title: '', description: '', category: 'MIXING', status: 'draft', is_editorial: false, source_stack_id: null, published_at: null, items: [] };
   }
+
+  const ROLE_LABELS = Object.freeze({
+    'eq-correctiva':'EQ correctiva', 'eq-tonal':'EQ tonal', 'compresion':'Compresión', 'de-essing':'De-essing',
+    'saturacion':'Saturación / color', 'distorsion':'Distorsión', 'transitorios':'Procesamiento de transitorios',
+    'reverb':'Reverb / ambiente', 'delay':'Delay / eco', 'modulacion':'Modulación',
+    'limitacion':'Limitación / control de picos', 'utilidad':'Utilidad / enrutamiento',
+    'medicion':'Medición / análisis', 'otra':'Otra función'
+  });
+  const normalizeAlternatives = value => [...new Set((Array.isArray(value) ? value : []).filter(x => typeof x === 'string' && x.trim()).map(x => x.trim()))].slice(0,3);
+  const normalizeItem = item => ({ key: tempKey(), pluginId: String(item?.pluginId || ''), note: String(item?.note || '').slice(0,1200),
+    role: Object.hasOwn(ROLE_LABELS, item?.role) ? item.role : '', why: String(item?.why || '').slice(0,1200),
+    tip: String(item?.tip || '').slice(0,800), alternatives:normalizeAlternatives(item?.alternatives) });
+  function selectedStage() { return state.current?.items?.find(item => item.key === state.selectedStageKey) || null; }
 
   function moduleFor(id) { const raw = String(id || ''); return state.modules.find(module => String(module.id) === raw) || state.modules.find(module => Catalog?.normalize?.(module.id) === Catalog?.normalize?.(raw)) || null; }
   function moduleMeta(module) { return [module?.category, module?.subtype].filter(Boolean).join(' · ') || Catalog?.familyFor?.(module)?.label || 'PLUGIN'; }
@@ -80,7 +96,10 @@
     els.pluginResults.hidden = false;
     $$('[data-add-plugin]', els.pluginResults).forEach(button => button.addEventListener('click', () => {
       const module = moduleFor(button.dataset.addPlugin); if (!module || !state.current) return;
-      state.current.items.push({ key: tempKey(), pluginId: String(module.id), note: '' });
+      const added = normalizeItem({ pluginId: String(module.id) });
+      state.current.items.push(added);
+      state.selectedStageKey = added.key;
+      state.educationOpen = false;
       els.pluginSearch.value = ''; els.pluginResults.hidden = true; renderChain(); requestAnimationFrame(() => els.chain.scrollTo({ left: els.chain.scrollWidth, behavior: 'smooth' })); updatePreview();
     }));
   }
@@ -88,13 +107,15 @@
   function renderChain() {
     const items = state.current?.items || [];
     els.stepCount.textContent = `${items.length} ${items.length === 1 ? 'PASO' : 'PASOS'}`;
-    if (!items.length) { els.chain.innerHTML = '<div class="stack-chain-empty">Busca un plugin arriba para comenzar tu cadena.<br>El flujo de señal avanza de izquierda a derecha.</div>'; updatePreview(); requestAnimationFrame(updateChainEditorArrows); return; }
+    if (!items.length) { state.selectedStageKey=null; state.educationOpen=false; els.education.hidden=true; els.chain.innerHTML = '<div class="stack-chain-empty">Busca un plugin arriba para comenzar tu cadena.<br>El flujo de señal avanza de izquierda a derecha.</div>'; updatePreview(); requestAnimationFrame(updateChainEditorArrows); return; }
+    if (!selectedStage()) state.selectedStageKey = items[0].key;
     els.chain.innerHTML = items.map((item,index) => {
       const module = moduleFor(item.pluginId);
-      return `<div class="stack-chain-editor-item" draggable="true" data-chain-index="${index}"><div class="stack-drag-handle" title="Arrastrar para reordenar">${String(index+1).padStart(2,'0')}</div><div class="stack-item-copy"><span>${escapeHTML(module?.developer || 'PLUGIN')}</span><strong>${escapeHTML(module?.name || item.pluginId)}</strong><small>${escapeHTML(module ? moduleMeta(module) : item.pluginId)}</small></div><div class="stack-item-actions"><button type="button" data-item-up="${index}" title="Mover a la izquierda" aria-label="Mover a la izquierda">←</button><button type="button" data-item-down="${index}" title="Mover a la derecha" aria-label="Mover a la derecha">→</button><button type="button" data-item-remove="${index}" title="Quitar">×</button></div><textarea class="stack-item-note" rows="2" maxlength="1200" data-item-note="${index}" placeholder="¿Qué hace este plugin en esta etapa?">${escapeHTML(item.note || '')}</textarea></div>`;
+      return `<div class="stack-chain-editor-item" draggable="true" data-chain-index="${index}"><div class="stack-drag-handle" title="Arrastrar para reordenar">${String(index+1).padStart(2,'0')}</div><div class="stack-item-copy"><span>${escapeHTML(module?.developer || 'PLUGIN')}</span><strong>${escapeHTML(module?.name || item.pluginId)}</strong><small>${escapeHTML(module ? moduleMeta(module) : item.pluginId)}</small>${item.role && ROLE_LABELS[item.role] ? `<em class="stack-stage-role-tag">${escapeHTML(ROLE_LABELS[item.role])}</em>` : ''}</div><div class="stack-item-actions"><button type="button" data-item-up="${index}" title="Mover a la izquierda" aria-label="Mover a la izquierda">←</button><button type="button" data-item-down="${index}" title="Mover a la derecha" aria-label="Mover a la derecha">→</button><button type="button" data-item-remove="${index}" title="Quitar">×</button></div><textarea class="stack-item-note" rows="2" maxlength="1200" data-item-note="${index}" placeholder="Nota breve de esta etapa (opcional)…">${escapeHTML(item.note || '')}</textarea><button type="button" class="stack-edit-stage${state.educationOpen && state.selectedStageKey===item.key ? ' is-active' : ''}" data-item-education="${index}" aria-controls="stackEducationEditor" aria-pressed="${state.educationOpen && state.selectedStageKey===item.key}">${item.role || item.why || item.tip || item.alternatives?.length ? 'EDITAR CONTEXTO EDUCATIVO ↗' : '+ AÑADIR CONTEXTO EDUCATIVO'}</button></div>`;
     }).join('');
 
     $$('[data-item-note]', els.chain).forEach(area => area.addEventListener('input', () => { const index = Number(area.dataset.itemNote); if (state.current?.items[index]) state.current.items[index].note = area.value; }));
+    $$('[data-item-education]', els.chain).forEach(button => button.addEventListener('click', () => openEducation(Number(button.dataset.itemEducation))));
     $$('[data-item-up]', els.chain).forEach(button => button.addEventListener('click', () => moveItem(Number(button.dataset.itemUp),-1)));
     $$('[data-item-down]', els.chain).forEach(button => button.addEventListener('click', () => moveItem(Number(button.dataset.itemDown),1)));
     $$('[data-item-remove]', els.chain).forEach(button => button.addEventListener('click', () => { state.current.items.splice(Number(button.dataset.itemRemove),1); renderChain(); }));
@@ -106,7 +127,57 @@
       item.addEventListener('drop', event => { event.preventDefault(); const target = Number(item.dataset.chainIndex); if (state.dragIndex === null || target === state.dragIndex) return; const moved = state.current.items.splice(state.dragIndex,1)[0]; state.current.items.splice(target,0,moved); state.dragIndex = null; renderChain(); });
     });
     updatePreview();
+    renderEducationEditor();
     requestAnimationFrame(updateChainEditorArrows);
+  }
+
+  function openEducation(index) {
+    const item = state.current?.items?.[index]; if (!item) return;
+    state.selectedStageKey = item.key; state.educationOpen = true;
+    renderEducationEditor();
+    $$('[data-item-education]', els.chain).forEach(button => { const active = Number(button.dataset.itemEducation) === index;
+      button.classList.toggle('is-active', active); button.setAttribute('aria-pressed', String(active)); });
+    els.education?.scrollIntoView({ behavior:'smooth', block:'nearest' });
+  }
+  function renderEducationEditor() {
+    const stage = selectedStage();
+    if (!els.education) return;
+    els.education.hidden = !stage || !state.educationOpen;
+    if (!stage || !state.educationOpen) return;
+    const module = moduleFor(stage.pluginId);
+    const index = state.current.items.indexOf(stage);
+    els.educationSelected.textContent = `${String(index+1).padStart(2,'0')} · ${module?.name || stage.pluginId}`;
+    els.educationRole.value = stage.role || '';
+    els.educationWhy.value = stage.why || '';
+    els.educationTip.value = stage.tip || '';
+    els.altSearch.value = '';
+    renderAlternativeChoices('');
+    renderAlternativeChips();
+  }
+  function renderAlternativeChips() {
+    const stage = selectedStage(); if (!stage || !els.altSelected) return;
+    els.altSelected.innerHTML = stage.alternatives.length ? stage.alternatives.map(id => {
+      const module = moduleFor(id);
+      return `<span class="stack-alternative-chip">${escapeHTML(module ? moduleLabel(module) : id)}<button type="button" data-remove-alternative="${escapeHTML(id)}" aria-label="Quitar alternativa">×</button></span>`;
+    }).join('') : '<small>Aún no hay alternativas sugeridas.</small>';
+    $$('[data-remove-alternative]', els.altSelected).forEach(button => button.addEventListener('click', () => {
+      const current = selectedStage(); if (!current) return;
+      current.alternatives = current.alternatives.filter(id => id !== button.dataset.removeAlternative);
+      renderAlternativeChips(); renderAlternativeChoices(els.altSearch.value);
+    }));
+  }
+  function renderAlternativeChoices(query) {
+    const stage = selectedStage(); if (!stage || !els.altResults) return;
+    const q = String(query || '').trim();
+    if (q.length < 2 || stage.alternatives.length >= 3) { els.altResults.hidden = true; els.altResults.innerHTML=''; return; }
+    const results = searchModules(q,8).filter(module => String(module.id) !== stage.pluginId && !stage.alternatives.includes(String(module.id)));
+    els.altResults.innerHTML = results.length ? results.map(module => `<button type="button" data-add-alternative="${escapeHTML(module.id)}"><strong>${escapeHTML(moduleLabel(module))}</strong><small>${escapeHTML(moduleMeta(module))}</small></button>`).join('') : '<small>Sin coincidencias.</small>';
+    els.altResults.hidden = false;
+    $$('[data-add-alternative]',els.altResults).forEach(button => button.addEventListener('click', () => {
+      const current = selectedStage(); const id = String(button.dataset.addAlternative || '');
+      if (!current || current.alternatives.length >= 3 || current.alternatives.includes(id) || id === current.pluginId || !moduleFor(id)) return;
+      current.alternatives.push(id); els.altSearch.value=''; renderAlternativeChips(); renderAlternativeChoices('');
+    }));
   }
 
   function updateChainEditorArrows() {
@@ -135,6 +206,7 @@
     if (els.official) els.official.checked = Boolean(current.is_editorial);
     if (els.officialWrap) els.officialWrap.hidden = !state.admin;
     state.slugTouched = Boolean(current.slug);
+    state.educationOpen = false; state.selectedStageKey = null;
     renderChain(); updateStatus(); renderLibrary();
   }
 
@@ -154,7 +226,7 @@
     try {
       const { data,error } = await Auth.client.rpc('get_editable_stack',{ target_stack_id:id }); if (error) throw error;
       const result = Array.isArray(data) ? data[0] : data; if (!result?.stack_id) throw new Error('Stack no disponible');
-      state.current = { ...result, items: (Array.isArray(result.items)?result.items:[]).map(item => ({ key:tempKey(), pluginId:String(item.pluginId || ''), note:String(item.note || '') })) };
+      state.current = { ...result, items: (Array.isArray(result.items)?result.items:[]).map(normalizeItem) };
       fillForm();
     } catch(error){ console.error(error); toast(error.message || 'No pudimos abrir el Stack.'); }
     finally { setBusy(false); updateStatus(); }
@@ -169,7 +241,9 @@
     if (!state.current.slug) { toast('Escribe un título o slug para guardar.'); return null; }
     setBusy(true);
     try {
-      const items = state.current.items.map(item => ({ pluginId:item.pluginId, note:item.note || '' }));
+      const items = state.current.items.map(item => ({ pluginId:item.pluginId, note:item.note || '',
+        role:item.role || '', why:item.why || '', tip:item.tip || '',
+        alternatives:normalizeAlternatives(item.alternatives).filter(id => id !== item.pluginId) }));
       const { data,error } = await Auth.client.rpc('save_stack_draft',{ p_stack_id:state.current.stack_id || null, p_slug:state.current.slug, p_title:state.current.title, p_description:state.current.description, p_category:state.current.category, p_is_editorial:Boolean(state.current.is_editorial), p_items:items });
       if (error) throw error;
       const result = Array.isArray(data) ? data[0] : data;
@@ -226,6 +300,13 @@
     } catch(error){ console.error(error); setGate('error',error.message); }
   }
 
+  els.educationClose?.addEventListener('click', () => { state.educationOpen=false; renderEducationEditor(); $$('[data-item-education]',els.chain).forEach(button => {button.classList.remove('is-active'); button.setAttribute('aria-pressed','false');}); });
+  els.educationRole?.addEventListener('change', () => { const stage=selectedStage(); if (!stage) return; stage.role = ROLE_LABELS[els.educationRole.value] ? els.educationRole.value : ''; renderChain(); });
+  els.educationWhy?.addEventListener('input', () => { const stage=selectedStage(); if (stage) stage.why=els.educationWhy.value; });
+  els.educationTip?.addEventListener('input', () => { const stage=selectedStage(); if (stage) stage.tip=els.educationTip.value; });
+  els.altSearch?.addEventListener('input', () => renderAlternativeChoices(els.altSearch.value));
+  els.altSearch?.addEventListener('focus', () => renderAlternativeChoices(els.altSearch.value));
+  document.addEventListener('click', event => { if (!event.target.closest('.stack-alternative-editor') && els.altResults) els.altResults.hidden=true; });
   els.chainPrev?.addEventListener('click', () => scrollChainEditor(-1));
   els.chainNext?.addEventListener('click', () => scrollChainEditor(1));
   els.chain?.addEventListener('scroll', updateChainEditorArrows, { passive:true });

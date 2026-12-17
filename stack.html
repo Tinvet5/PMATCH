@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500;1,600;1,700&family=Roboto+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=1.8.0" />
   <link rel="stylesheet" href="account.css" />
-  <link rel="stylesheet" href="stacks.css?v=1.8.1.2" />
+  <link rel="stylesheet" href="stacks.css?v=1.8.2" />
 </head>
 <body data-page="stack-detail">
   <header class="site-header compact-header">
@@ -47,6 +47,13 @@
       </div>
       <div class="stack-chain" id="stackChain" role="region" aria-label="Cadena de señal horizontal, desplazable" tabindex="0"></div>
     </section>
+    <section id="stackLearningShell" class="stack-learning-shell section-shell" hidden>
+      <details id="stackUnderstanding" class="stack-learning-overview">
+        <summary><span>ENTENDER ESTA CADENA <small>Objetivo y funciones de cada etapa</small></span><span aria-hidden="true">＋</span></summary>
+        <div class="stack-learning-overview-body"><p id="stackLearningIntro"></p><div id="stackLearningStages" class="stack-learning-role-flow"></div></div>
+      </details>
+      <div id="stackStageInspector" class="stack-stage-inspector" role="region" aria-label="Explicación de la etapa seleccionada" hidden></div>
+    </section>
   </main>
 
   <section class="stack-error section-shell" id="stackError" hidden><strong>STACK NO DISPONIBLE</strong><p>La cadena no existe, fue retirada o todavía no está publicada.</p><a href="stacks.html">VOLVER A STACKS →</a></section>
@@ -57,6 +64,6 @@
   <script src="module-defaults.js"></script><script src="catalogo-inicial.js"></script><script src="excel-importer.js"></script><script src="studio-storage.js"></script><script src="public-catalog.js?v=1.7.1"></script>
   <script src="compare-state.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="auth-config.js"></script><script src="auth.js"></script><script src="studio-admin-link.js?v=1.8.1"></script><script src="ui.js?v=1.7.0.3"></script>
-  <script src="stack.js?v=1.8.1.2"></script>
+  <script src="stack.js?v=1.8.2"></script>
 </body>
 </html>
